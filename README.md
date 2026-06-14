@@ -5,8 +5,10 @@ A private, self-hosted learning platform for teens — a lightweight "Canvas". Y
 their email, join a school with a code, and work through that school's lessons,
 assignments, and quizzes. Lives at **`school.mau.guru`**.
 
-> **Status: bootstrapping.** Planning is complete; implementation has just begun. See
-> [`docs/plans/`](docs/plans/) for the full design.
+> **Status: built, not yet deployed.** Schema, hooks, the `schoolctl` CLI, and the student
+> SPA are implemented and verified end-to-end locally. Remaining work is the cluster
+> rollout (needs registry/cluster creds) and wiring SMTP — see [`deploy/README.md`](deploy/README.md)
+> and [`docs/plans/`](docs/plans/).
 
 ## What it is
 
