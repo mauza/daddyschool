@@ -1,0 +1,8 @@
+helm:
+  parameters:
+  - name: pocketbase.image
+    value: docker.mau.guru/library/daddyschool
+    forcestring: true
+  - name: pocketbase.tag
+    value: "REPLACE_WITH_FIRST_PUSHED_TAG"
+    forcestring: true

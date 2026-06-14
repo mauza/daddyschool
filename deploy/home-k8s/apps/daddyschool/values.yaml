@@ -1,0 +1,39 @@
+appName: daddyschool
+
+# DaddySchool is a single PocketBase process (our custom image), so it runs in the
+# chart's stateful `pocketbase` slot — which provides the dedicated PVC, service, and
+# ingress. The stateless `app` slot is disabled.
+app:
+  enabled: false
+
+pocketbase:
+  enabled: true
+  image: docker.mau.guru/library/daddyschool
+  # tag is managed by ArgoCD Image Updater (see argo/apps/daddyschool.yaml)
+  storage: 10Gi
+  env:
+    - name: APP_URL
+      value: "https://school.mau.guru"
+    - name: PB_SUPERUSER_EMAIL
+      valueFrom:
+        secretKeyRef:
+          name: daddyschool-secrets
+          key: PB_SUPERUSER_EMAIL
+    - name: PB_SUPERUSER_PASSWORD
+      valueFrom:
+        secretKeyRef:
+          name: daddyschool-secrets
+          key: PB_SUPERUSER_PASSWORD
+    # --- Email (deferred) -------------------------------------------------
+    # Self-signup email verification + password reset need SMTP. When wiring
+    # Resend (reuse informed-citizenry's account), add RESEND_API_KEY to the
+    # sealed secret and configure PocketBase SMTP settings via the admin UI
+    # (or a bootstrap migration). Until then, the join code still gates signup.
+  ingress:
+    enabled: true
+    type: traefik
+    host: school.mau.guru
+    tls: true
+
+regcred: true
+storageClass: nfs-client

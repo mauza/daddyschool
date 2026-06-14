@@ -52,18 +52,19 @@ contents) and only runs once you approve this plan.
 - [ ] **Verify**: a student self-registers with a code, reads a lesson, submits work, takes
       a quiz, sees results and history.
 
-## Phase 5 — Package & deploy
-- [ ] Multi-stage `Dockerfile` (SPA → `pb_public`; bake `pb_migrations` + `pb_hooks`);
-      `Makefile` buildx + push.
-- [ ] Optional chart improvements (configurable `pocketbase.resources`; opt-in health
-      probes) per [`deployment.md`](deployment.md).
-- [ ] home-k8s: `apps/daddyschool/values.yaml`, sealed secret (incl. `RESEND_API_KEY`),
-      `argo/apps/daddyschool.yaml`, `.argocd-source-daddyschool.yaml`.
-- [ ] DNS `school.mau.guru` → ingress; TLS issued; dedicated PVC bound; SMTP verified
-      (a real verification email arrives).
-- [ ] `schoolctl apply` the real `content/` against prod (port-forward).
-- [ ] **Verify**: live at `https://school.mau.guru`; a student can self-register + verify;
-      data persists across a pod restart (PVC).
+## Phase 5 — Package & deploy ✅ (artifacts) / ⏳ (cluster steps need your creds)
+- [x] Multi-stage root `Dockerfile` (SPA → `pb_public`; bake `pb_migrations` + `pb_hooks`);
+      `Makefile` (dev, `web`, `image` buildx+push, `apply`); `.dockerignore`.
+- [ ] _Deferred:_ optional chart improvements (configurable `pocketbase.resources`; opt-in
+      health probes) — not needed; the existing `pocketbase` slot works as-is.
+- [x] home-k8s manifests prepared under `deploy/home-k8s/`: `apps/daddyschool/values.yaml`,
+      `argo/apps/daddyschool.yaml`, `.argocd-source-daddyschool.yaml`, sealed-secret template.
+- [x] **Verified locally:** the production image builds, boots, **auto-applies all 10
+      collections on a fresh volume**, creates the superuser from env, and serves the SPA
+      (incl. deep-route fallback) — see `deploy/README.md`.
+- [ ] _Needs your creds (documented in `deploy/README.md`):_ `make image` push (Docker
+      login), the SealedSecret (`kubeseal`), copy manifests into `home-k8s` + DNS for
+      `school.mau.guru`, then the first prod `schoolctl apply`. SMTP/email still deferred.
 
 ## Phase 6 — Polish (post-launch)
 - [ ] PWA manifest + icons (installable on a tablet).

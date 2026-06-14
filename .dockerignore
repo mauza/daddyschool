@@ -1,0 +1,10 @@
+.git
+**/node_modules
+web/dist
+pb_data
+**/pb_data
+.pbtest
+schoolctl/schoolctl
+*.tsbuildinfo
+docs
+deploy

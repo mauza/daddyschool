@@ -1,0 +1,38 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: daddyschool
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+    # Watch our image and write the new tag back to pocketbase.tag (the slot we deploy in).
+    argocd-image-updater.argoproj.io/image-list: "app=docker.mau.guru/daddyschool"
+    argocd-image-updater.argoproj.io/app.update-strategy: newest-build
+    argocd-image-updater.argoproj.io/app.allow-tags: regexp:^[0-9]{8}-[0-9]{6}$
+    argocd-image-updater.argoproj.io/app.pull-secret: pullsecret:argocd/regcred
+    argocd-image-updater.argoproj.io/app.helm.image-tag: pocketbase.tag
+    argocd-image-updater.argoproj.io/write-back-method: git:secret:argocd/argocd-image-updater-git-creds
+    argocd-image-updater.argoproj.io/git-branch: main
+spec:
+  sources:
+    - repoURL: https://gitlab.mauza.net/mauza/home-k8s.git
+      targetRevision: main
+      ref: values
+    - repoURL: https://gitlab.mauza.net/mauza/home-k8s.git
+      path: helm/app-stack
+      targetRevision: main
+      helm:
+        valueFiles:
+          - $values/apps/daddyschool/values.yaml
+    - repoURL: https://gitlab.mauza.net/mauza/home-k8s.git
+      path: apps/daddyschool
+      targetRevision: main
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: daddyschool
+  project: default
+  syncPolicy:
+    automated:
+      prune: true
+      allowEmpty: true
+      selfHeal: true
