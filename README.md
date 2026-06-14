@@ -5,10 +5,12 @@ A private, self-hosted learning platform for teens — a lightweight "Canvas". Y
 their email, join a school with a code, and work through that school's lessons,
 assignments, and quizzes. Lives at **`school.mau.guru`**.
 
-> **Status: built, not yet deployed.** Schema, hooks, the `schoolctl` CLI, and the student
-> SPA are implemented and verified end-to-end locally. Remaining work is the cluster
-> rollout (needs registry/cluster creds) and wiring SMTP — see [`deploy/README.md`](deploy/README.md)
-> and [`docs/plans/`](docs/plans/).
+> **Status: live at https://school.mau.guru.** Deployed on the home cluster via ArgoCD
+> (own namespace + PVC, Let's Encrypt TLS), schema auto-applied, content seeded with
+> `schoolctl`, and verified end-to-end in production (signup → quiz grading → progress).
+> Only remaining optional step: wire Resend SMTP to send signup-verification emails
+> (add `RESEND_API_KEY` to the sealed secret and uncomment the SMTP env). See
+> [`deploy/README.md`](deploy/README.md) and [`docs/plans/`](docs/plans/).
 
 ## What it is
 
