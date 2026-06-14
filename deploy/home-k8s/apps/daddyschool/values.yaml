@@ -24,11 +24,30 @@ pocketbase:
         secretKeyRef:
           name: daddyschool-secrets
           key: PB_SUPERUSER_PASSWORD
-    # --- Email (deferred) -------------------------------------------------
-    # Self-signup email verification + password reset need SMTP. When wiring
-    # Resend (reuse informed-citizenry's account), add RESEND_API_KEY to the
-    # sealed secret and configure PocketBase SMTP settings via the admin UI
-    # (or a bootstrap migration). Until then, the join code still gates signup.
+    # --- Email (optional) -------------------------------------------------
+    # Self-signup verification + password reset need SMTP. The smtp.pb.js hook
+    # configures PocketBase from these on boot; with no SMTP_HOST, email stays
+    # off and the join code still gates signup. To enable (reuse informed-
+    # citizenry's Resend), add RESEND_API_KEY to the sealed secret and uncomment:
+    # - name: SMTP_HOST
+    #   value: "smtp.resend.com"
+    # - name: SMTP_PORT
+    #   value: "587"
+    # - name: SMTP_USERNAME
+    #   value: "resend"
+    # - name: SMTP_PASSWORD
+    #   valueFrom:
+    #     secretKeyRef:
+    #       name: daddyschool-secrets
+    #       key: RESEND_API_KEY
+    # - name: SMTP_AUTH_METHOD
+    #   value: "PLAIN"
+    # - name: SMTP_TLS
+    #   value: "false"
+    # - name: SMTP_FROM
+    #   value: "no-reply@school.mau.guru"
+    # - name: SMTP_SENDER_NAME
+    #   value: "DaddySchool"
   ingress:
     enabled: true
     type: traefik

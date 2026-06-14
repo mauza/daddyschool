@@ -43,6 +43,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       passwordConfirm: password,
       join_code: joinCode,
     });
+    // Best-effort: send a verification email if SMTP is configured (no-op otherwise).
+    try {
+      await pb.collection("users").requestVerification(email);
+    } catch {
+      /* email not configured yet — the join code already gated signup */
+    }
     await pb.collection("users").authWithPassword(email, password);
   };
 

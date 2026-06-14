@@ -5,8 +5,11 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"mime/multipart"
 	"net/http"
 	"net/url"
+	"os"
+	"path/filepath"
 	"strconv"
 	"time"
 )
@@ -128,6 +131,89 @@ func (p *PB) UpdateRecord(coll, id string, payload map[string]interface{}) error
 	}
 	if status != 200 {
 		return fmt.Errorf("update %s/%s failed (%d): %s", coll, id, status, data)
+	}
+	return nil
+}
+
+// multipart builds a multipart/form-data body from scalar fields + uploaded files.
+func multipartBody(fields map[string]string, fileField string, filePaths []string) (*bytes.Buffer, string, error) {
+	buf := &bytes.Buffer{}
+	w := multipart.NewWriter(buf)
+	for k, v := range fields {
+		if err := w.WriteField(k, v); err != nil {
+			return nil, "", err
+		}
+	}
+	for _, path := range filePaths {
+		f, err := os.Open(path)
+		if err != nil {
+			return nil, "", err
+		}
+		part, err := w.CreateFormFile(fileField, filepath.Base(path))
+		if err != nil {
+			f.Close()
+			return nil, "", err
+		}
+		if _, err := io.Copy(part, f); err != nil {
+			f.Close()
+			return nil, "", err
+		}
+		f.Close()
+	}
+	if err := w.Close(); err != nil {
+		return nil, "", err
+	}
+	return buf, w.FormDataContentType(), nil
+}
+
+func (p *PB) doMultipart(method, path string, fields map[string]string, fileField string, filePaths []string) ([]byte, int, error) {
+	body, contentType, err := multipartBody(fields, fileField, filePaths)
+	if err != nil {
+		return nil, 0, err
+	}
+	req, err := http.NewRequest(method, p.BaseURL+path, body)
+	if err != nil {
+		return nil, 0, err
+	}
+	req.Header.Set("Content-Type", contentType)
+	if p.token != "" {
+		req.Header.Set("Authorization", p.token)
+	}
+	resp, err := p.http.Do(req)
+	if err != nil {
+		return nil, 0, err
+	}
+	defer resp.Body.Close()
+	data, _ := io.ReadAll(resp.Body)
+	return data, resp.StatusCode, nil
+}
+
+// CreateRecordMultipart creates a record with scalar fields and uploaded files.
+func (p *PB) CreateRecordMultipart(coll string, fields map[string]string, fileField string, filePaths []string) (string, error) {
+	data, status, err := p.doMultipart("POST", "/api/collections/"+coll+"/records", fields, fileField, filePaths)
+	if err != nil {
+		return "", err
+	}
+	if status != 200 {
+		return "", fmt.Errorf("create %s (multipart) failed (%d): %s", coll, status, data)
+	}
+	var out struct {
+		ID string `json:"id"`
+	}
+	if err := json.Unmarshal(data, &out); err != nil {
+		return "", err
+	}
+	return out.ID, nil
+}
+
+// UpdateRecordMultipart updates a record with scalar fields and uploaded files.
+func (p *PB) UpdateRecordMultipart(coll, id string, fields map[string]string, fileField string, filePaths []string) error {
+	data, status, err := p.doMultipart("PATCH", "/api/collections/"+coll+"/records/"+id, fields, fileField, filePaths)
+	if err != nil {
+		return err
+	}
+	if status != 200 {
+		return fmt.Errorf("update %s/%s (multipart) failed (%d): %s", coll, id, status, data)
 	}
 	return nil
 }

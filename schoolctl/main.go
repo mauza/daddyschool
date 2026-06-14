@@ -83,7 +83,7 @@ func loadValidated(dir string) (*Content, error) {
 	if err != nil {
 		return nil, err
 	}
-	if err := c.Validate(); err != nil {
+	if err := c.Validate(dir); err != nil {
 		return nil, err
 	}
 	return c, nil
@@ -104,7 +104,7 @@ func cmdApply(args []string) error {
 	if err != nil {
 		return err
 	}
-	st, err := Reconcile(pb, c, *prune, *dryRun, true)
+	st, err := Reconcile(pb, c, *dir, *prune, *dryRun, true)
 	if err != nil {
 		return err
 	}
@@ -130,7 +130,7 @@ func cmdDiff(args []string) error {
 	if err != nil {
 		return err
 	}
-	st, err := Reconcile(pb, c, *prune, true, true)
+	st, err := Reconcile(pb, c, *dir, *prune, true, true)
 	if err != nil {
 		return err
 	}

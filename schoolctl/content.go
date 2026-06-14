@@ -47,24 +47,26 @@ type Subject struct {
 }
 
 type Lesson struct {
-	Key        string `yaml:"key"`
-	Curriculum string `yaml:"curriculum"`
-	Subject    string `yaml:"subject"`
-	Title      string `yaml:"title"`
-	Body       string `yaml:"body"`
-	Sort       int    `yaml:"sort"`
-	Published  bool   `yaml:"published"`
+	Key         string   `yaml:"key"`
+	Curriculum  string   `yaml:"curriculum"`
+	Subject     string   `yaml:"subject"`
+	Title       string   `yaml:"title"`
+	Body        string   `yaml:"body"`
+	Sort        int      `yaml:"sort"`
+	Published   bool     `yaml:"published"`
+	Attachments []string `yaml:"attachments,omitempty"`
 }
 
 type Assignment struct {
-	Key          string `yaml:"key"`
-	Curriculum   string `yaml:"curriculum"`
-	Lesson       string `yaml:"lesson"`
-	Subject      string `yaml:"subject"`
-	Title        string `yaml:"title"`
-	Instructions string `yaml:"instructions"`
-	DueDate      string `yaml:"due_date"`
-	Published    bool   `yaml:"published"`
+	Key          string   `yaml:"key"`
+	Curriculum   string   `yaml:"curriculum"`
+	Lesson       string   `yaml:"lesson"`
+	Subject      string   `yaml:"subject"`
+	Title        string   `yaml:"title"`
+	Instructions string   `yaml:"instructions"`
+	DueDate      string   `yaml:"due_date"`
+	Published    bool     `yaml:"published"`
+	Attachments  []string `yaml:"attachments,omitempty"`
 }
 
 type Quiz struct {
@@ -131,10 +133,19 @@ var questionTypes = map[string]bool{
 }
 
 // Validate checks the whole plan before any API call: unique keys, resolvable
-// relations, unique join codes, and question type/answer consistency.
-func (c *Content) Validate() error {
+// relations, unique join codes, question type/answer consistency, and that every
+// referenced attachment file exists under dir.
+func (c *Content) Validate(dir string) error {
 	var errs []string
 	add := func(format string, a ...interface{}) { errs = append(errs, fmt.Sprintf(format, a...)) }
+
+	checkFiles := func(kind, key string, files []string) {
+		for _, f := range files {
+			if _, err := os.Stat(filepath.Join(dir, f)); err != nil {
+				add("%s %q references missing attachment %q", kind, key, f)
+			}
+		}
+	}
 
 	curr := uniqueKeys("curriculum", keysOf(c.Curricula, func(x Curriculum) string { return x.Key }), &errs)
 	subj := uniqueKeys("subject", keysOf(c.Subjects, func(x Subject) string { return x.Key }), &errs)
@@ -173,11 +184,13 @@ func (c *Content) Validate() error {
 	for _, l := range c.Lessons {
 		need("lesson", l.Key, "curriculum", l.Curriculum, curr)
 		need("lesson", l.Key, "subject", l.Subject, subj)
+		checkFiles("lesson", l.Key, l.Attachments)
 	}
 	for _, a := range c.Assignments {
 		need("assignment", a.Key, "curriculum", a.Curriculum, curr)
 		need("assignment", a.Key, "lesson", a.Lesson, less)
 		need("assignment", a.Key, "subject", a.Subject, subj)
+		checkFiles("assignment", a.Key, a.Attachments)
 	}
 	qkeys := map[string]bool{}
 	for _, q := range c.Quizzes {

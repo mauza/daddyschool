@@ -5,6 +5,8 @@ lessons:
     title: Newton's Laws of Motion
     published: true
     sort: 1
+    attachments:
+      - files/newtons-laws-worksheet.txt
     body: |
       ## Newton's Three Laws
 
