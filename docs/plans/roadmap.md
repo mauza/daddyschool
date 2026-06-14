@@ -9,14 +9,20 @@ contents) and only runs once you approve this plan.
 - [ ] New `.gitignore` (node, go, `pb_data`, build output), `README.md`, `CLAUDE.md`.
 - [ ] Commit the clean slate + this plan.
 
-## Phase 1 — PocketBase schema (`pb_migrations`)
-- [ ] `pocketbase/` Dockerfile (official binary) + `entrypoint.sh` (superuser upsert).
-- [ ] `pb_migrations` for all collections in [`data-model.md`](data-model.md): `curricula`,
-      `schools` (+ `join_code`), `users.role`/`school`, content `key` fields, hidden
+## Phase 1 — PocketBase schema (`pb_migrations`) ✅
+- [x] `pocketbase/` Dockerfile (official PB 0.36.7 binary, bakes pb_migrations/pb_hooks/
+      pb_public) + `entrypoint.sh` (superuser upsert).
+- [x] `pb_migrations` for all 11 collections in [`data-model.md`](data-model.md): `curricula`,
+      `schools` (+ unique `join_code`), `users.role`/`school`, content `key` fields, hidden
       `correct_answer`, runtime collections, and relation-traversal access rules.
-- [ ] Bootstrap migration that sets SMTP settings + enables email verification.
-- [ ] **Verify**: boot locally, collections + rules + hidden field exist via a live query;
-      admin UI loads at `/_/`.
+- [ ] _Deferred (SMTP later):_ bootstrap config of SMTP + email verification — added when
+      Resend creds are wired (reuse informed-citizenry's `smtp.resend.com`).
+- [x] **Verified** against a live PB 0.36.7: all 11 collections + fields persisted; a
+      fresh data dir auto-applies migrations on `serve`; a student token cannot read
+      `correct_answer` (absent on get + list) while a superuser can; curriculum scoping
+      works (student sees only their curriculum's lessons); a student can create their own
+      `quiz_attempt` but is blocked (400/403) from creating one for another student or
+      writing content.
 
 ## Phase 2 — Hooks: self-signup + quiz grading (`pb_hooks`)
 - [ ] `pb_hooks/signup.pb.js`: `onRecordCreateRequest("users")` → validate join code, set

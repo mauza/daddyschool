@@ -27,6 +27,22 @@ Students self-register and enroll via a school **join code**; access is scoped b
 the app owns *people and activity* (`users`, `quiz_attempts`, `submissions`,
 `lesson_progress`) — never reconcile those with `apply`.
 
+## PocketBase migrations (learned the hard way)
+
+When writing JS migrations in `pocketbase/pb_migrations/` (PB 0.36.x JSVM):
+- **Add fields with `collection.fields.add(new XField({...}))`, not the constructor's
+  `fields: [...]` array** — the array silently does **not** persist (collections end up
+  with only `id`). Use the typed constructors: `TextField`, `EditorField`, `NumberField`,
+  `BoolField`, `DateField`, `SelectField({values,maxSelect})`, `FileField`,
+  `JSONField({hidden:true})`, `RelationField({collectionId,maxSelect,cascadeDelete})`.
+- **A `createRule` that references the collection's own field can't be validated in the
+  same save that creates the field.** Save the collection first (list/view/update/delete
+  rules are fine inline), then re-fetch via `findCollectionByNameOrId` and set `createRule`
+  in a second `app.save`. (list/view validation is lenient and won't catch missing fields —
+  don't rely on "it applied" to mean fields exist; verify the persisted schema.)
+- The default `users` auth collection already exists; **extend** it (it already has `name`
+  used as display name, and `avatar`). Schema auto-applies on `serve` (fresh PVC self-inits).
+
 ## Conventions
 
 - Shell is **zsh**; avoid bash-only syntax in snippets.
