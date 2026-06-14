@@ -1,0 +1,33 @@
+# --- Node / frontend (web/) ---
+node_modules/
+web/dist/
+*.local
+.vite/
+
+# --- Go (schoolctl/, any Go modules) ---
+*.exe
+*.test
+*.out
+bin/
+vendor/
+
+# --- PocketBase runtime data (never commit) ---
+pb_data/
+pocketbase/pb_data/
+*.db
+*.db-shm
+*.db-wal
+
+# --- Built SPA copied into the image ---
+pocketbase/pb_public/
+
+# --- Secrets / env ---
+.env
+.env.*
+!.env.example
+
+# --- Editor / OS ---
+.DS_Store
+*.swp
+.idea/
+.vscode/

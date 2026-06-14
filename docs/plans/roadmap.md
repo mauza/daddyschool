@@ -1,0 +1,71 @@
+# Roadmap
+
+Phased so each step is runnable. Phase 0 is destructive (wipes the current throwaway Python
+contents) and only runs once you approve this plan.
+
+## Phase 0 — Clean slate
+- [ ] Remove the existing Python files (`game.py`, `hello.py`, `main.py`, `pyproject.toml`,
+      `uv.lock`, `.python-version`, `.venv`). Keep `.git` and `docs/`.
+- [ ] New `.gitignore` (node, go, `pb_data`, build output), `README.md`, `CLAUDE.md`.
+- [ ] Commit the clean slate + this plan.
+
+## Phase 1 — PocketBase schema (`pb_migrations`)
+- [ ] `pocketbase/` Dockerfile (official binary) + `entrypoint.sh` (superuser upsert).
+- [ ] `pb_migrations` for all collections in [`data-model.md`](data-model.md): `curricula`,
+      `schools` (+ `join_code`), `users.role`/`school`, content `key` fields, hidden
+      `correct_answer`, runtime collections, and relation-traversal access rules.
+- [ ] Bootstrap migration that sets SMTP settings + enables email verification.
+- [ ] **Verify**: boot locally, collections + rules + hidden field exist via a live query;
+      admin UI loads at `/_/`.
+
+## Phase 2 — Hooks: self-signup + quiz grading (`pb_hooks`)
+- [ ] `pb_hooks/signup.pb.js`: `onRecordCreateRequest("users")` → validate join code, set
+      `school`, force `role=student`, reject bad codes.
+- [ ] `pb_hooks/grading.pb.js`: `onRecordCreateRequest("quiz_attempts")` → score against the
+      hidden key, set `score`/`max_score`/`passed`, annotate per-question correctness;
+      auto-complete linked lesson on pass (open Q #3).
+- [ ] **Verify**: signup with a valid code enrolls in the right school; bad code rejected;
+      a student attempt grades correctly with **no answer leak**; lesson_progress updates.
+
+## Phase 3 — `schoolctl` content CLI (the IaC)
+- [ ] Go module `schoolctl`: typed content model + validation (dup keys, dangling relations,
+      duplicate join codes, type/`correct` mismatches, missing attachments).
+- [ ] PocketBase admin client; `apply` (upsert-by-`key`), `diff` (dry run), `--prune`,
+      attachment upload, `export`.
+- [ ] A sample `content/` tree (curriculum + school + subject + lesson + assignment + quiz).
+- [ ] **Verify**: `apply` is idempotent (second run = no-op); `--prune` removes a deleted
+      lesson; `diff` matches what `apply` does.
+
+## Phase 4 — Student frontend (`web/` → `pb_public/`)
+- [ ] Scaffold `web/` (Vite + React + TS + Tailwind v4 + react-router + PB SDK).
+- [ ] Auth: signup with join code, login, email verify, password reset.
+- [ ] Dashboard, lessons list/view + mark-done, assignments + submit, quiz player + results,
+      my-progress — all scoped to the student's `school.curriculum`. Clean teen UI.
+- [ ] **Verify**: a student self-registers with a code, reads a lesson, submits work, takes
+      a quiz, sees results and history.
+
+## Phase 5 — Package & deploy
+- [ ] Multi-stage `Dockerfile` (SPA → `pb_public`; bake `pb_migrations` + `pb_hooks`);
+      `Makefile` buildx + push.
+- [ ] Optional chart improvements (configurable `pocketbase.resources`; opt-in health
+      probes) per [`deployment.md`](deployment.md).
+- [ ] home-k8s: `apps/daddyschool/values.yaml`, sealed secret (incl. `RESEND_API_KEY`),
+      `argo/apps/daddyschool.yaml`, `.argocd-source-daddyschool.yaml`.
+- [ ] DNS `school.mau.guru` → ingress; TLS issued; dedicated PVC bound; SMTP verified
+      (a real verification email arrives).
+- [ ] `schoolctl apply` the real `content/` against prod (port-forward).
+- [ ] **Verify**: live at `https://school.mau.guru`; a student can self-register + verify;
+      data persists across a pod restart (PVC).
+
+## Phase 6 — Polish (post-launch)
+- [ ] PWA manifest + icons (installable on a tablet).
+- [ ] In-cluster `schoolctl apply` Job; optional GitOps trigger on `content/` changes.
+- [ ] Realtime "graded"/"new feedback" updates.
+- [ ] PB scheduled backups; document restore.
+- [ ] Nice-to-haves: badges/streaks, short-answer review queue, partial credit, print view.
+
+## Definition of done (v1)
+You define a curriculum + school (with a join code) + lessons/assignments/quizzes in YAML and
+`schoolctl apply` them; a teen self-registers with the join code, works through their
+school's curriculum, takes quizzes, and sees their scores and history — all live at
+`school.mau.guru`, persisted on its own PocketBase + PVC, auto-deploying on image push.

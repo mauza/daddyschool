@@ -1,0 +1,48 @@
+# DaddySchool
+
+Private, self-hosted LMS for teens, at `school.mau.guru`. Full design in
+[`docs/plans/`](docs/plans/) — read it before making architectural changes.
+
+## Stack (don't assume otherwise)
+
+- **Backend is *just* PocketBase** — the official binary, customized only by baked-in
+  assets. There is **no separate Go web server**. Do not introduce one (a PB-framework Go
+  binary is a deliberate future option, not the current design).
+  - Schema + access rules: `pocketbase/pb_migrations/` (JS migrations).
+  - Logic: `pocketbase/pb_hooks/` — `signup.pb.js` (join-code enrollment, force
+    `role=student`) and `grading.pb.js` (server-side quiz grading vs. a **hidden**
+    `correct_answer` field).
+  - Student SPA is served by PocketBase from `pb_public/`; API at `/api`, admin at `/_/`.
+- **The Go in this repo is `schoolctl/`** — a CLI that applies declarative content
+  (`content/*.yaml`) to PocketBase. Idempotent upsert-by-`key`. This is the only authoring
+  path; **there is no authoring UI** (by design).
+- **Frontend** (`web/`) is React 19 + Vite + TypeScript + Tailwind v4 + react-router +
+  the PocketBase JS SDK. Built output is baked into `pocketbase/pb_public/`.
+
+## Domain model
+
+`school` → `curriculum` → (`subjects`, `lessons`, `assignments`, `quizzes` → `questions`).
+Students self-register and enroll via a school **join code**; access is scoped by
+`@request.auth.school.curriculum`. `schoolctl` owns *content* (incl. schools + join codes);
+the app owns *people and activity* (`users`, `quiz_attempts`, `submissions`,
+`lesson_progress`) — never reconcile those with `apply`.
+
+## Conventions
+
+- Shell is **zsh**; avoid bash-only syntax in snippets.
+- Never commit secrets or `pb_data/` (see `.gitignore`). Prod secrets are sealed-secrets in
+  the `home-k8s` repo.
+- Answer keys must never reach a student: keep `correct_answer` a hidden field; grade only
+  in `pb_hooks`.
+
+## Deployment
+
+GitOps via the `home-k8s` repo (ArgoCD + the `app-stack` Helm chart's `pocketbase` slot),
+own namespace + PVC, Traefik ingress + cert-manager TLS, images at
+`docker.mau.guru/library/daddyschool`. See [`docs/plans/deployment.md`](docs/plans/deployment.md).
+
+## Verification
+
+Don't stop at "it builds." After PocketBase schema/hook changes, verify the **runtime
+effect** with a live query or request (e.g., a student token cannot read `correct_answer`;
+a bad join code is rejected) and show the proof.
