@@ -11,6 +11,15 @@ pocketbase:
   image: docker.mau.guru/library/daddyschool
   # tag is managed by ArgoCD Image Updater (see argo/apps/daddyschool.yaml)
   storage: 10Gi
+  resources:
+    requests:
+      memory: "256Mi"
+      cpu: "100m"
+    limits:
+      memory: "512Mi"
+      cpu: "1000m"
+  probes:
+    enabled: true
   env:
     - name: APP_URL
       value: "https://school.mau.guru"

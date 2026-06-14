@@ -15,8 +15,9 @@ contents) and only runs once you approve this plan.
 - [x] `pb_migrations` for all 11 collections in [`data-model.md`](data-model.md): `curricula`,
       `schools` (+ unique `join_code`), `users.role`/`school`, content `key` fields, hidden
       `correct_answer`, runtime collections, and relation-traversal access rules.
-- [ ] _Deferred (SMTP later):_ bootstrap config of SMTP + email verification — added when
-      Resend creds are wired (reuse informed-citizenry's `smtp.resend.com`).
+- [x] SMTP bootstrap hook (`pb_hooks/smtp.pb.js`) — sets app/SMTP settings from env on
+      boot; email turns on when `SMTP_HOST` is set, stays off otherwise (join code still
+      gates signup). Verified both ways. _Still needs Resend creds in the secret to send._
 - [x] **Verified** against a live PB 0.36.7: all 11 collections + fields persisted; a
       fresh data dir auto-applies migrations on `serve`; a student token cannot read
       `correct_answer` (absent on get + list) while a superuser can; curriculum scoping
@@ -37,7 +38,8 @@ contents) and only runs once you approve this plan.
 - [x] Go module `schoolctl`: typed content model + validation (dup keys, dangling relations,
       duplicate join codes, type/`correct` mismatches).
 - [x] PocketBase admin client; `apply` (upsert-by-`key`), `diff` (dry run), `--prune`,
-      `export`. _Attachment upload deferred_ (text + relations only for now).
+      `export`, and **attachment upload** for lessons/assignments (multipart; idempotent by
+      sanitized filename — rename/remove detected, same-name content changes are not).
 - [x] A sample `content/` tree (curriculum + school + subject + lesson + assignment + quiz).
 - [x] **Verified** live: `apply` creates 10 records then re-runs as a no-op (idempotent);
       a field change applies as 1 update; `--prune` deletes an undeclared record; `diff`
@@ -55,8 +57,10 @@ contents) and only runs once you approve this plan.
 ## Phase 5 — Package & deploy ✅ (artifacts) / ⏳ (cluster steps need your creds)
 - [x] Multi-stage root `Dockerfile` (SPA → `pb_public`; bake `pb_migrations` + `pb_hooks`);
       `Makefile` (dev, `web`, `image` buildx+push, `apply`); `.dockerignore`.
-- [ ] _Deferred:_ optional chart improvements (configurable `pocketbase.resources`; opt-in
-      health probes) — not needed; the existing `pocketbase` slot works as-is.
+- [x] Chart improvements in `home-k8s` (branch `daddyschool-chart-improvements`):
+      configurable `pocketbase.resources` (defaults preserve prior values) + opt-in
+      `/api/health` probes. Verified with `helm template`: existing apps render unchanged;
+      DaddySchool enables both. _Branch not pushed/merged — your call._
 - [x] home-k8s manifests prepared under `deploy/home-k8s/`: `apps/daddyschool/values.yaml`,
       `argo/apps/daddyschool.yaml`, `.argocd-source-daddyschool.yaml`, sealed-secret template.
 - [x] **Verified locally:** the production image builds, boots, **auto-applies all 10

@@ -20,6 +20,9 @@ Every content record carries a stable, human-chosen **`key`** (a slug). `schoolc
 4. With `--prune`, deletes records previously managed by `schoolctl` that are no longer
    declared.
 5. Uploads referenced attachments from `content/files/` into PocketBase file fields.
+   Attachments are reconciled by **filename**: adding, removing, or renaming a file
+   re-uploads; editing a file's contents under the same name is treated as unchanged
+   (rename it, or `--prune`+re-add, to force a re-upload).
 
 Idempotent (re-run = no-op). `schoolctl diff` shows the plan without applying. Runtime data
 (`quiz_attempts`, `submissions`, `lesson_progress`) and `users` are never touched.
