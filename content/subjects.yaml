@@ -1,0 +1,7 @@
+subjects:
+  - key: physics
+    curriculum: science-9
+    name: Physics
+    color: "#6366f1"
+    icon: atom
+    sort: 1

@@ -1,0 +1,34 @@
+quizzes:
+  - key: newtons-laws-quiz
+    curriculum: science-9
+    lesson: newtons-laws
+    title: Newton's Laws Quiz
+    pass_threshold: 70
+    published: true
+    questions:
+      - key: q1
+        type: multiple_choice
+        prompt: Which law explains why you lurch forward when a car brakes hard?
+        choices: ["First law", "Second law", "Third law"]
+        correct: First law
+        points: 1
+        explanation: Inertia — your body stays in motion when the car slows.
+      - key: q2
+        type: true_false
+        prompt: Newton's second law is written F = ma.
+        correct: true
+        points: 1
+        explanation: Force equals mass times acceleration.
+      - key: q3
+        type: short_answer
+        prompt: What is the SI unit of force?
+        correct: ["newton", "newtons", "N"]
+        points: 1
+        explanation: The newton (N).
+      - key: q4
+        type: multi_select
+        prompt: Which of these are vectors?
+        choices: ["force", "mass", "velocity", "temperature"]
+        correct: ["force", "velocity"]
+        points: 2
+        explanation: Force and velocity have direction; mass and temperature do not.

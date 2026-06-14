@@ -43,6 +43,16 @@ When writing JS migrations in `pocketbase/pb_migrations/` (PB 0.36.x JSVM):
 - The default `users` auth collection already exists; **extend** it (it already has `name`
   used as display name, and `avatar`). Schema auto-applies on `serve` (fresh PVC self-inits).
 
+## PocketBase hooks (`pocketbase/pb_hooks/*.pb.js`)
+
+- Each hook handler runs **isolated from the file's top-level scope** — define all helpers
+  **inside** the handler, not at file top level (else `X is not defined` at runtime).
+- JSON fields surface from `record.get()` as **raw bytes** (an array of char codes), not a
+  parsed value — decode (bytes→string→`JSON.parse`) before using. See `grading.pb.js`.
+- A thrown hook error returns a generic 400 with no detail; wrap in try/catch + `console.log`
+  to debug (PB doesn't log the JS error otherwise).
+- Use `e.hasSuperuserAuth()` to let admin/`schoolctl` writes bypass enrollment/guard logic.
+
 ## Conventions
 
 - Shell is **zsh**; avoid bash-only syntax in snippets.

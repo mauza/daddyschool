@@ -1,0 +1,7 @@
+schools:
+  - key: homeschool-2026
+    name: Mau Homeschool 2026
+    description: Our family science program.
+    curriculum: science-9
+    join_code: SCI-9-2026
+    active: true

@@ -33,14 +33,16 @@ contents) and only runs once you approve this plan.
 - [ ] **Verify**: signup with a valid code enrolls in the right school; bad code rejected;
       a student attempt grades correctly with **no answer leak**; lesson_progress updates.
 
-## Phase 3 — `schoolctl` content CLI (the IaC)
-- [ ] Go module `schoolctl`: typed content model + validation (dup keys, dangling relations,
-      duplicate join codes, type/`correct` mismatches, missing attachments).
-- [ ] PocketBase admin client; `apply` (upsert-by-`key`), `diff` (dry run), `--prune`,
-      attachment upload, `export`.
-- [ ] A sample `content/` tree (curriculum + school + subject + lesson + assignment + quiz).
-- [ ] **Verify**: `apply` is idempotent (second run = no-op); `--prune` removes a deleted
-      lesson; `diff` matches what `apply` does.
+## Phase 3 — `schoolctl` content CLI (the IaC) ✅
+- [x] Go module `schoolctl`: typed content model + validation (dup keys, dangling relations,
+      duplicate join codes, type/`correct` mismatches).
+- [x] PocketBase admin client; `apply` (upsert-by-`key`), `diff` (dry run), `--prune`,
+      `export`. _Attachment upload deferred_ (text + relations only for now).
+- [x] A sample `content/` tree (curriculum + school + subject + lesson + assignment + quiz).
+- [x] **Verified** live: `apply` creates 10 records then re-runs as a no-op (idempotent);
+      a field change applies as 1 update; `--prune` deletes an undeclared record; `diff`
+      matches `apply`; `export` round-trips (incl. hidden `correct_answer`); a dangling
+      relation is rejected before any API call.
 
 ## Phase 4 — Student frontend (`web/` → `pb_public/`)
 - [ ] Scaffold `web/` (Vite + React + TS + Tailwind v4 + react-router + PB SDK).

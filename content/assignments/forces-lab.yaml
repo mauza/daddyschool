@@ -1,0 +1,11 @@
+assignments:
+  - key: forces-lab
+    curriculum: science-9
+    lesson: newtons-laws
+    subject: physics
+    title: Forces Lab Write-up
+    published: true
+    due_date: 2026-09-15
+    instructions: |
+      Run the cart-and-ramp experiment. Record your measurements, then write a short
+      conclusion explaining which of Newton's laws each observation demonstrates.

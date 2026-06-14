@@ -31,3 +31,6 @@ pocketbase/pb_public/
 *.swp
 .idea/
 .vscode/
+
+# Compiled schoolctl binary
+/schoolctl/schoolctl

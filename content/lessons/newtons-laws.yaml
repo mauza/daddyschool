@@ -1,0 +1,14 @@
+lessons:
+  - key: newtons-laws
+    curriculum: science-9
+    subject: physics
+    title: Newton's Laws of Motion
+    published: true
+    sort: 1
+    body: |
+      ## Newton's Three Laws
+
+      1. **First law (inertia):** an object in motion stays in motion, and an object
+         at rest stays at rest, unless acted on by an external force.
+      2. **Second law:** force equals mass times acceleration (F = ma).
+      3. **Third law:** for every action there is an equal and opposite reaction.

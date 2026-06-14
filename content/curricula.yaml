@@ -1,0 +1,5 @@
+curricula:
+  - key: science-9
+    name: 9th Grade Science
+    description: A year of physical and life science.
+    sort: 1
