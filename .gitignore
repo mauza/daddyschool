@@ -34,3 +34,6 @@ pocketbase/pb_public/
 
 # Compiled schoolctl binary
 /schoolctl/schoolctl
+
+# TypeScript build info
+*.tsbuildinfo
