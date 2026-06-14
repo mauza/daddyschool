@@ -1,0 +1,82 @@
+lessons:
+  - key: w02-paragraphs
+    curriculum: summer-writing-2026
+    subject: writing
+    sort: 2
+    published: true
+    title: "Week 2 — Building Paragraphs"
+    body: |
+      ## Week 2: Building Paragraphs
+
+      A paragraph is a little team of sentences that all work on **one idea**.
+
+      ### The shape of a strong paragraph
+      1. **Topic sentence** — tells the reader the one idea (the "headline").
+      2. **Supporting details** — facts, examples, or reasons that back it up.
+      3. **A closing or bridge** — wraps up or leads into the next idea.
+
+      ### Example
+      > **Dogs make great companions for kids.** They are patient when a child is
+      > learning to be gentle, and they love to play the same game over and over. A
+      > dog will also wait by the door every afternoon, just to say hello. *That kind
+      > of loyalty is hard to find.*
+
+      The **bold** sentence is the topic sentence. The middle sentences support it.
+      The *italic* line closes it.
+
+      ### Flow: ideas in a sensible order
+      Details should follow an order — time order, or most-to-least important, or
+      general-to-specific. If a paragraph feels jumbled, you can usually fix it just
+      by reordering the sentences.
+
+      ### Try it
+      Here are four jumbled sentences. In what order would you put them?
+
+      - Finally, let it cool and enjoy.
+      - Making toast is simple.
+      - Put the bread in the toaster and push the lever down.
+      - When it pops up, spread on butter.
+assignments:
+  - key: w02-assignment
+    curriculum: summer-writing-2026
+    subject: writing
+    lesson: w02-paragraphs
+    published: true
+    title: "Week 2 Practice — One Tight Paragraph"
+    instructions: |
+      Write **one** focused paragraph (4–6 sentences) about something you know well —
+      a hobby, a pet, a favorite food, a place. It must have:
+
+      - a clear **topic sentence** at the start,
+      - at least **three supporting details**, and
+      - a **closing sentence**.
+
+      Bonus: write a second paragraph where you deliberately put the topic sentence
+      at the *end* instead, and notice how it feels different.
+quizzes:
+  - key: w02-quiz
+    curriculum: summer-writing-2026
+    lesson: w02-paragraphs
+    published: true
+    title: "Week 2 Check — Paragraphs"
+    pass_threshold: 67
+    questions:
+      - key: q1
+        type: short_answer
+        prompt: "What is the name of the sentence that tells the reader the one main idea of a paragraph? (two words)"
+        correct: ["topic sentence", "the topic sentence"]
+        explanation: "The topic sentence is the paragraph's headline."
+      - key: q2
+        type: multiple_choice
+        prompt: "A paragraph should mainly be about…"
+        choices:
+          - "as many ideas as possible"
+          - "one main idea"
+          - "whatever comes to mind"
+        correct: "one main idea"
+        explanation: "One paragraph = one idea, supported well."
+      - key: q3
+        type: true_false
+        prompt: "Putting your details in a sensible order helps a paragraph flow."
+        correct: true
+        explanation: "Order (time, importance, etc.) creates flow."

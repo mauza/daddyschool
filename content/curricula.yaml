@@ -1,5 +1,8 @@
 curricula:
-  - key: science-9
-    name: 9th Grade Science
-    description: A year of physical and life science.
+  - key: summer-writing-2026
+    name: Summer Writing Workshop 2026
+    description: |
+      A ten-week summer writing course in 30-minute morning sessions. We build from
+      the sentence up to a polished published piece — one skill a week, lots of
+      actual writing, and a short check at the end of each week.
     sort: 1

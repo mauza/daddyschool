@@ -1,0 +1,74 @@
+lessons:
+  - key: w08-poetry
+    curriculum: summer-writing-2026
+    subject: writing
+    sort: 8
+    published: true
+    title: "Week 8 — Poetry and Playing with Language"
+    body: |
+      ## Week 8: Poetry and Playing with Language
+
+      Poetry is a creative break that secretly sharpens *every* writing skill —
+      especially **word choice**. Poems say a lot with a little.
+
+      ### Imagery
+      An **image** is a word-picture that hits the senses. Poems are full of them.
+
+      > *The moon is a silver coin / dropped in a pocket of clouds.*
+
+      ### Metaphor and simile
+      - **Simile:** compares using *like* or *as* — *brave **as** a lion*.
+      - **Metaphor:** says one thing **is** another — *the classroom **was** a zoo*.
+
+      Both make a reader see something familiar in a fresh way.
+
+      ### Rhythm and economy
+      Poems have a beat (rhythm), and they cut every word that isn't pulling its
+      weight. **Economy** means: if a word isn't doing a job, delete it. Poems don't
+      have to rhyme — many great ones don't.
+
+      ### Try it
+      Finish this metaphor in a surprising way: *"Morning is a ______ that ______."*
+assignments:
+  - key: w08-assignment
+    curriculum: summer-writing-2026
+    subject: writing
+    lesson: w08-poetry
+    published: true
+    title: "Week 8 Practice — Write a Poem"
+    instructions: |
+      Write a short poem (it does **not** need to rhyme). Requirements:
+
+      - at least **two strong images** (word-pictures using the senses),
+      - at least **one simile or metaphor**, and
+      - no wasted words — cut anything that isn't pulling its weight.
+
+      Try writing it once, then crossing out three words you don't need. Notice how
+      much stronger it gets.
+quizzes:
+  - key: w08-quiz
+    curriculum: summer-writing-2026
+    lesson: w08-poetry
+    published: true
+    title: "Week 8 Check — Poetry"
+    pass_threshold: 67
+    questions:
+      - key: q1
+        type: multiple_choice
+        prompt: "Which one is a *simile*?"
+        choices:
+          - "The classroom was a zoo."
+          - "She was as brave as a lion."
+          - "The moon glowed."
+        correct: "She was as brave as a lion."
+        explanation: "A simile compares using 'like' or 'as'."
+      - key: q2
+        type: short_answer
+        prompt: "What do we call a comparison that says one thing IS another (without 'like' or 'as')? (one word)"
+        correct: ["metaphor", "a metaphor"]
+        explanation: "A metaphor: 'the classroom was a zoo.'"
+      - key: q3
+        type: true_false
+        prompt: "A poem must rhyme to be a real poem."
+        correct: false
+        explanation: "Plenty of great poems don't rhyme — imagery and rhythm matter more."

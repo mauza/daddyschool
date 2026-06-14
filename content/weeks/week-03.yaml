@@ -1,0 +1,72 @@
+lessons:
+  - key: w03-descriptive
+    curriculum: summer-writing-2026
+    subject: writing
+    sort: 3
+    published: true
+    title: "Week 3 — Descriptive Writing"
+    body: |
+      ## Week 3: Descriptive Writing
+
+      Descriptive writing makes a reader feel like they are *there*. The secret is
+      **specific details** and the **five senses**.
+
+      ### Use all five senses
+      Most writers only use sight. You can stand out by adding the others:
+
+      - **See:** chipped blue paint on the fence
+      - **Hear:** the screen door banging in the wind
+      - **Smell:** cut grass and hot pavement
+      - **Touch:** the splintery old railing
+      - **Taste:** lemonade so sour it makes your cheeks pinch
+
+      ### Trade vague words for specific ones
+      Vague words make a blurry picture. Specific words make a sharp one.
+
+      - Vague: *a big dog* → Specific: *a Great Dane the size of a pony*
+      - Vague: *good food* → Specific: *warm cinnamon rolls dripping with icing*
+      - Vague: *she walked* → Specific: *she shuffled / marched / tiptoed*
+
+      ### Try it
+      Describe your kitchen using **at least three different senses**. Don't just
+      tell me what it looks like — what does it *smell* and *sound* like in the morning?
+assignments:
+  - key: w03-assignment
+    curriculum: summer-writing-2026
+    subject: writing
+    lesson: w03-descriptive
+    published: true
+    title: "Week 3 Practice — Paint a Place"
+    instructions: |
+      Choose a place you know well (your bedroom, a park, grandma's house). Write a
+      vivid description of it — about 6–10 sentences — using **at least four of the
+      five senses**.
+
+      Rule for this one: no boring words allowed. Replace every *big*, *nice*,
+      *good*, or *walked* with something specific. Underline (or **bold**) the three
+      strongest details you wrote.
+quizzes:
+  - key: w03-quiz
+    curriculum: summer-writing-2026
+    lesson: w03-descriptive
+    published: true
+    title: "Week 3 Check — Description"
+    pass_threshold: 67
+    questions:
+      - key: q1
+        type: multi_select
+        prompt: "Which of these are one of the five senses we use in descriptive writing? (pick all that apply)"
+        choices: ["sight", "sound", "smell", "imagination"]
+        correct: ["sight", "sound", "smell"]
+        explanation: "The five senses are sight, sound, smell, taste, and touch."
+      - key: q2
+        type: multiple_choice
+        prompt: "Which phrase is the most *specific*?"
+        choices: ["a nice dessert", "warm cinnamon rolls dripping with icing", "some food"]
+        correct: "warm cinnamon rolls dripping with icing"
+        explanation: "Specific details create a sharp picture."
+      - key: q3
+        type: true_false
+        prompt: "Good description usually leans only on what things look like."
+        correct: false
+        explanation: "Using smell, sound, taste, and touch makes writing come alive."

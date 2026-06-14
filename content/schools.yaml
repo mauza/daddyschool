@@ -1,7 +1,7 @@
 schools:
-  - key: homeschool-2026
-    name: Mau Homeschool 2026
-    description: Our family science program.
-    curriculum: science-9
-    join_code: SCI-9-2026
+  - key: writing-school
+    name: Summer Writing Workshop
+    description: Our family summer writing workshop.
+    curriculum: summer-writing-2026
+    join_code: WRITE-2026
     active: true

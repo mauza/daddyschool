@@ -1,0 +1,78 @@
+lessons:
+  - key: w06-persuasive
+    curriculum: summer-writing-2026
+    subject: writing
+    sort: 6
+    published: true
+    title: "Week 6 — Persuasive Writing"
+    body: |
+      ## Week 6: Persuasive Writing
+
+      Persuasive writing tries to **convince** someone. The formula is simple:
+      **opinion + reasons + evidence**.
+
+      ### State a clear opinion (a claim)
+      Don't be wishy-washy. Say what you think.
+
+      - Weak: *Maybe summer is kind of good?*
+      - Strong: *Summer is the best season of the year.*
+
+      ### Back it with reasons and evidence
+      A reason is *why*. Evidence is *proof* — an example, a fact, a story.
+
+      > **Claim:** Kids should have a later bedtime in summer.
+      > **Reason:** There's no school in the morning.
+      > **Evidence:** On a normal summer night I'm wide awake at 9:00 and just stare
+      > at the ceiling — that time could be spent reading.
+
+      ### Address the other side
+      Strong arguments admit the other side has a point — and then answer it.
+      *"Sure, sleep matters — but I can still get nine hours and go to bed at 9:30."*
+
+      ### Try it (low stakes!)
+      In two sentences, argue for the **best pizza topping**. One sentence is your
+      claim; the other is your best reason.
+assignments:
+  - key: w06-assignment
+    curriculum: summer-writing-2026
+    subject: writing
+    lesson: w06-persuasive
+    published: true
+    title: "Week 6 Practice — Make Your Case"
+    instructions: |
+      Pick something you actually want to change or believe (a later bedtime, a
+      family pet, a school rule, the best video game). Write a short persuasive piece
+      of **two to three paragraphs** that includes:
+
+      - a clear **opinion/claim**,
+      - **at least two reasons**, each with a piece of **evidence or an example**, and
+      - **one sentence that answers the other side** ("Some people say… but…").
+
+      Warm up with a silly one first (best pizza topping) before the real argument.
+quizzes:
+  - key: w06-quiz
+    curriculum: summer-writing-2026
+    lesson: w06-persuasive
+    published: true
+    title: "Week 6 Check — Persuasion"
+    pass_threshold: 67
+    questions:
+      - key: q1
+        type: multiple_choice
+        prompt: "Which is the strongest opinion/claim?"
+        choices:
+          - "Maybe dogs are sort of okay pets."
+          - "Dogs are the best pets for families."
+          - "I don't really know about dogs."
+        correct: "Dogs are the best pets for families."
+        explanation: "A claim should be clear and confident."
+      - key: q2
+        type: short_answer
+        prompt: "What word means the proof — an example, fact, or story — that backs up your reason? (one word)"
+        correct: ["evidence", "proof"]
+        explanation: "Evidence supports your reasons."
+      - key: q3
+        type: true_false
+        prompt: "A strong argument can mention the other side's point and then answer it."
+        correct: true
+        explanation: "Addressing the other side makes your case stronger, not weaker."

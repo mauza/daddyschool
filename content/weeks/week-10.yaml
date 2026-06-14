@@ -1,0 +1,77 @@
+lessons:
+  - key: w10-big-project
+    curriculum: summer-writing-2026
+    subject: writing
+    sort: 10
+    published: true
+    title: "Week 10 — The Big Project"
+    body: |
+      ## Week 10: The Big Project
+
+      This is the finale. You'll pull everything together into one **polished,
+      published** piece that you're proud of.
+
+      ### Step 1 — Choose your genre
+      Pick your favorite kind of writing from this summer:
+      a **story**, a **descriptive piece**, a **persuasive essay**, a **how-to**, or
+      a **poem**. Pick what you *enjoyed* most.
+
+      ### Step 2 — Draft
+      Write your first draft without stopping to fix things. Get it all out. Remember
+      everything you've learned: strong sentences, vivid details, show-don't-tell,
+      one idea per paragraph, voice.
+
+      ### Step 3 — Revise, then edit
+      Use your Week 9 checklist. Revise the big stuff first. Then edit the small
+      stuff. Read it aloud.
+
+      ### Step 4 — "Publish"
+      Make a clean final copy. Give it a title. Then **share it** — read it aloud to
+      the family. That's what writers do: they put their work into the world.
+
+      You started this summer making single sentences stronger. Now you're publishing
+      a finished piece. That's real growth. Be proud of it.
+assignments:
+  - key: w10-assignment
+    curriculum: summer-writing-2026
+    subject: writing
+    lesson: w10-big-project
+    published: true
+    title: "Week 10 Final Project — Write, Revise, Publish"
+    instructions: |
+      Create your polished final piece, start to finish:
+
+      1. **Choose a genre** you loved this summer.
+      2. **Draft** it (don't stop to fix — just write).
+      3. **Revise** the big ideas, then **edit** the small stuff, then read it aloud.
+      4. **Publish:** give it a **title**, make a clean copy, and read it to the family.
+
+      Turn in your finished, titled piece below — and one sentence about what you're
+      most proud of in it. 🎉
+quizzes:
+  - key: w10-quiz
+    curriculum: summer-writing-2026
+    lesson: w10-big-project
+    published: true
+    title: "Week 10 Check — Bringing It Together"
+    pass_threshold: 67
+    questions:
+      - key: q1
+        type: multiple_choice
+        prompt: "What's the best order for finishing a polished piece?"
+        choices:
+          - "Edit, then draft, then revise"
+          - "Draft, then revise, then edit"
+          - "Publish, then draft, then revise"
+        correct: "Draft, then revise, then edit"
+        explanation: "Draft it, revise the big ideas, then edit the small stuff."
+      - key: q2
+        type: true_false
+        prompt: "Sharing your finished writing with a reader is part of 'publishing' it."
+        correct: true
+        explanation: "Publishing means putting your work into the world — even reading it aloud counts."
+      - key: q3
+        type: short_answer
+        prompt: "Before you publish, it helps to read your piece ______ to catch anything that stumbles. (one word)"
+        correct: ["aloud", "out loud", "loud"]
+        explanation: "Read it aloud one last time."

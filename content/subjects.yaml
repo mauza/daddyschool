@@ -1,7 +1,7 @@
 subjects:
-  - key: physics
-    curriculum: science-9
-    name: Physics
-    color: "#6366f1"
-    icon: atom
+  - key: writing
+    curriculum: summer-writing-2026
+    name: Writing
+    color: "#7c3aed"
+    icon: pencil
     sort: 1

@@ -1,0 +1,82 @@
+lessons:
+  - key: w05-dialogue-voice
+    curriculum: summer-writing-2026
+    subject: writing
+    sort: 5
+    published: true
+    title: "Week 5 — Dialogue and Voice"
+    body: |
+      ## Week 5: Dialogue and Voice
+
+      Good dialogue makes characters feel alive. This week: how to **punctuate** it
+      and how to give each character a **distinct voice**.
+
+      ### The rules of punctuating dialogue
+      - Put the spoken words inside **quotation marks**: `"Let's go," she said.`
+      - The comma/period/question mark goes **inside** the quotation marks.
+      - Start a **new paragraph** each time a different person speaks.
+
+      Example:
+      > "Where have you been?" asked Dad.
+      >
+      > "Nowhere," I said, hiding the muddy shoes behind my back.
+
+      ### Let characters sound different
+      People don't all talk the same way. A little kid, a grumpy coach, and a
+      scientist would say "it's raining" very differently:
+
+      - Kid: *"It's all wet outside! No fair!"*
+      - Coach: *"Rain or shine, we run. Move it."*
+      - Scientist: *"Precipitation again. Fascinating."*
+
+      ### Voice = your style
+      Your **voice** is how *your* writing sounds — the words you pick, your rhythm,
+      your sense of humor. You build it by writing a lot and reading it back.
+
+      ### Try it
+      Write one line of dialogue, punctuated correctly, for a character who is trying
+      *not* to sound scared.
+assignments:
+  - key: w05-assignment
+    curriculum: summer-writing-2026
+    subject: writing
+    lesson: w05-dialogue-voice
+    published: true
+    title: "Week 5 Practice — A Conversation"
+    instructions: |
+      Write a short conversation (at least **6 lines** of dialogue) between two
+      characters who **want different things** — so there's a little tension.
+
+      Requirements:
+      - punctuate every line correctly,
+      - start a new paragraph for each new speaker, and
+      - make the two characters sound clearly *different* from each other.
+
+      Tip: you can drop this conversation right into the story you started in Week 4.
+quizzes:
+  - key: w05-quiz
+    curriculum: summer-writing-2026
+    lesson: w05-dialogue-voice
+    published: true
+    title: "Week 5 Check — Dialogue"
+    pass_threshold: 67
+    questions:
+      - key: q1
+        type: multiple_choice
+        prompt: "Which line is punctuated correctly?"
+        choices:
+          - '"Let''s go," she said.'
+          - '"Let''s go" she said.'
+          - 'Let''s go, "she said".'
+        correct: '"Let''s go," she said.'
+        explanation: "The comma goes inside the quotation marks, before the tag."
+      - key: q2
+        type: true_false
+        prompt: "You should start a new paragraph each time a different character speaks."
+        correct: true
+        explanation: "New speaker, new paragraph — it keeps dialogue clear."
+      - key: q3
+        type: short_answer
+        prompt: "What word means the personal style and sound of a writer's own writing? (one word)"
+        correct: ["voice", "your voice", "authors voice"]
+        explanation: "Voice is your writing's personality."

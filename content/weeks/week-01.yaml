@@ -1,0 +1,83 @@
+lessons:
+  - key: w01-sentence-toolkit
+    curriculum: summer-writing-2026
+    subject: writing
+    sort: 1
+    published: true
+    title: "Week 1 — The Sentence Toolkit"
+    body: |
+      ## Week 1: The Sentence Toolkit
+
+      Every piece of writing is built out of sentences. This week we make your
+      sentences **strong**, **varied**, and **vivid**.
+
+      ### 1. A strong sentence does one job clearly
+      Weak sentences are vague. Strong sentences are specific.
+
+      - Weak: *It was a nice day.*
+      - Strong: *Sunlight spilled across the kitchen table, and the smell of toast
+        filled the room.*
+
+      ### 2. Vary your sentence length
+      All-short sentences feel choppy. All-long sentences feel exhausting. Mix them.
+
+      > The dog ran. It chased the ball across the wet grass, skidded, and came back
+      > grinning with mud on its nose. Then it dropped the ball at my feet.
+
+      Notice: short, long, short. That rhythm keeps a reader awake.
+
+      ### 3. Show, don't tell
+      "Telling" announces a feeling. "Showing" lets the reader *see* it.
+
+      - Telling: *She was nervous.*
+      - Showing: *She tapped her pencil, read the first line three times, and didn't
+        write a word.*
+
+      ### Try it (out loud or on paper)
+      Take this dull sentence and rewrite it two ways — once vivid, once showing
+      instead of telling:
+
+      *"The room was messy."*
+assignments:
+  - key: w01-assignment
+    curriculum: summer-writing-2026
+    subject: writing
+    lesson: w01-sentence-toolkit
+    published: true
+    title: "Week 1 Practice — Rewrite It Vivid"
+    instructions: |
+      Pick **five** boring sentences (make them up, or grab them from a book) and
+      rewrite each one to be vivid and specific. For at least two of them, *show*
+      a feeling instead of *telling* it.
+
+      Then write **three sentences of your own** about your morning — and make sure
+      they are not all the same length.
+
+      Type your rewrites below (or write them in your notebook and describe what you did).
+quizzes:
+  - key: w01-quiz
+    curriculum: summer-writing-2026
+    lesson: w01-sentence-toolkit
+    published: true
+    title: "Week 1 Check — Sentences"
+    pass_threshold: 67
+    questions:
+      - key: q1
+        type: multiple_choice
+        prompt: "Which sentence *shows* instead of *tells*?"
+        choices:
+          - "He was really angry."
+          - "He slammed the door so hard the windows rattled."
+          - "He felt angry inside."
+        correct: "He slammed the door so hard the windows rattled."
+        explanation: "Showing uses actions and details a reader can picture."
+      - key: q2
+        type: true_false
+        prompt: "Good writing usually keeps every sentence about the same length."
+        correct: false
+        explanation: "Varying sentence length gives your writing rhythm."
+      - key: q3
+        type: short_answer
+        prompt: "What do we call it when you let the reader picture a feeling through actions and details, instead of naming the feeling directly? (two words)"
+        correct: ["show dont tell", "showing not telling", "show not tell", "showing", "show"]
+        explanation: "\"Show, don't tell.\""

@@ -1,0 +1,80 @@
+lessons:
+  - key: w04-narrative
+    curriculum: summer-writing-2026
+    subject: writing
+    sort: 4
+    published: true
+    title: "Week 4 — Narrative Writing (Storytelling)"
+    body: |
+      ## Week 4: Narrative Writing
+
+      A story is the oldest kind of writing. This week you start one and carry it
+      all week.
+
+      ### Story structure: beginning, middle, end
+      - **Beginning** — meet the character and their normal world.
+      - **Middle** — a **conflict** (a problem, a goal, an obstacle) makes things hard.
+      - **End** — the conflict is resolved, and the character has changed a little.
+
+      ### The three ingredients of any story
+      1. **Character** — who it happens to (give them a *want*).
+      2. **Setting** — where and when it happens.
+      3. **Conflict** — what gets in the way of the want. *No conflict = no story.*
+
+      ### Example seed
+      > *Maya wanted to win the neighborhood bike race (character + want). But the
+      > morning of the race, her chain snapped on the steepest hill (conflict)...*
+
+      You can already feel the story pulling forward. That pull is conflict doing
+      its job.
+
+      ### Try it
+      Invent a character and write one sentence that gives them a clear **want**, and
+      one sentence that gives them a **problem** in the way of it.
+assignments:
+  - key: w04-assignment
+    curriculum: summer-writing-2026
+    subject: writing
+    lesson: w04-narrative
+    published: true
+    title: "Week 4 Project — Start a Short Story"
+    instructions: |
+      Begin a short story you will keep working on this week. Today, write the
+      **beginning**: introduce your character, show their normal world, and hint at
+      what they **want**.
+
+      Make sure we learn:
+      - **who** the main character is,
+      - **where/when** the story happens, and
+      - the **conflict** that's about to make life hard.
+
+      Aim for one to three paragraphs. You'll continue it later — leave yourself
+      somewhere exciting to pick up.
+quizzes:
+  - key: w04-quiz
+    curriculum: summer-writing-2026
+    lesson: w04-narrative
+    published: true
+    title: "Week 4 Check — Storytelling"
+    pass_threshold: 67
+    questions:
+      - key: q1
+        type: short_answer
+        prompt: "What do we call the problem or obstacle that drives a story forward? (one word)"
+        correct: ["conflict", "the conflict"]
+        explanation: "Conflict is what makes a story a story."
+      - key: q2
+        type: multi_select
+        prompt: "Which three are the core ingredients of a story?"
+        choices: ["character", "setting", "conflict", "rhyme"]
+        correct: ["character", "setting", "conflict"]
+        explanation: "Character, setting, and conflict."
+      - key: q3
+        type: multiple_choice
+        prompt: "In a classic story shape, the character usually…"
+        choices:
+          - "stays exactly the same"
+          - "changes a little by the end"
+          - "never faces a problem"
+        correct: "changes a little by the end"
+        explanation: "Facing the conflict changes the character."

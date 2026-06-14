@@ -1,0 +1,75 @@
+lessons:
+  - key: w07-informative
+    curriculum: summer-writing-2026
+    subject: writing
+    sort: 7
+    published: true
+    title: "Week 7 — Informative / Expository Writing"
+    body: |
+      ## Week 7: Informative Writing
+
+      Informative (or *expository*) writing **explains or teaches**. Your job is to
+      make something clear to a reader who doesn't already know it.
+
+      ### Organize before you write
+      Good explaining is mostly good *ordering*. Common patterns:
+
+      - **How-to / steps:** first, next, then, finally.
+      - **Compare:** how two things are alike and different.
+      - **Categories:** group related facts together.
+
+      ### Be clear, not fancy
+      The goal is understanding, not big words. Short sentences and plain language win.
+
+      ### Putting it in your own words
+      When you learn a fact, **don't copy** it. Read it, look away, and explain it the
+      way you'd tell a friend. That's how you avoid plagiarism *and* actually learn.
+
+      - Source: *"Octopuses have three hearts and blue blood."*
+      - Your words: *An octopus is wild inside — it runs on three hearts, and its
+        blood is actually blue!*
+
+      ### Try it
+      In two or three sentences, teach me **how to do something you're good at**
+      (tie a shoe, beat a level, make a sandwich). Use order words like *first* and *then*.
+assignments:
+  - key: w07-assignment
+    curriculum: summer-writing-2026
+    subject: writing
+    lesson: w07-informative
+    published: true
+    title: "Week 7 Practice — Teach It / Explain It"
+    instructions: |
+      Choose **one**:
+
+      1. **How-to guide:** write clear, numbered steps to do something you know well.
+      2. **Mini report:** find **two or three facts** about a topic you're curious
+         about, then explain them **in your own words** (do not copy the source).
+
+      Either way: organize it with a clear order, keep your sentences plain, and end
+      with one sentence that sums it up.
+quizzes:
+  - key: w07-quiz
+    curriculum: summer-writing-2026
+    lesson: w07-informative
+    published: true
+    title: "Week 7 Check — Explaining"
+    pass_threshold: 67
+    questions:
+      - key: q1
+        type: multiple_choice
+        prompt: "The main goal of informative writing is to…"
+        choices: ["explain or teach something clearly", "win an argument", "tell an exciting story"]
+        correct: "explain or teach something clearly"
+        explanation: "Expository writing explains."
+      - key: q2
+        type: true_false
+        prompt: "When you use a fact you read, it's fine to copy it word-for-word into your writing."
+        correct: false
+        explanation: "Put facts in your own words — that's how you learn and avoid plagiarism."
+      - key: q3
+        type: multi_select
+        prompt: "Which words help signal the *order* of steps in a how-to? (pick all that apply)"
+        choices: ["first", "next", "then", "purple"]
+        correct: ["first", "next", "then"]
+        explanation: "Order words guide the reader step by step."
