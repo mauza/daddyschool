@@ -54,4 +54,8 @@ make apply ARGS=--prune
 - `make image` — needs Docker login to `docker.mau.guru`.
 - The SealedSecret — needs cluster access + `kubeseal`.
 - Committing/pushing to `home-k8s` and DNS for `school.mau.guru`.
-- Email: wiring Resend SMTP for signup verification (deferred).
+- Email: SMTP is wired (Resend key shared with informed-citizenry, in the sealed secret;
+  `SMTP_*` env in values.yaml). **To actually send**, verify the sender domain in Resend
+  (https://resend.com/domains) — `school.mau.guru` (or `mau.guru`) isn't verified yet, so
+  PocketBase test emails fail with a 550. Until then, the join code gates signup and admins
+  can reset passwords from the Users screen.
