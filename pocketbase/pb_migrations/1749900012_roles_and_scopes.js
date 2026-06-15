@@ -22,6 +22,13 @@ migrate((app) => {
   users.manageRule = '@request.auth.role = "admin"';
   app.save(users);
 
+  // Backfill existing users to active=true so the new authRule doesn't lock anyone out.
+  const existing = app.findRecordsByFilter("users", "id != ''", "", 100000, 0);
+  for (const u of existing) {
+    u.set("active", true);
+    app.save(u);
+  }
+
   // --- schools -------------------------------------------------------------
   const schools = app.findCollectionByNameOrId("schools");
   schools.fields.add(new TextField({ name: "teacher_code", required: false, max: 100 }));
