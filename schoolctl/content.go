@@ -71,14 +71,15 @@ type Assignment struct {
 }
 
 type Quiz struct {
-	Key           string     `yaml:"key"`
-	Curriculum    string     `yaml:"curriculum"`
-	Lesson        string     `yaml:"lesson"`
-	Title         string     `yaml:"title"`
-	Description   string     `yaml:"description"`
-	PassThreshold int        `yaml:"pass_threshold"`
-	Published     bool       `yaml:"published"`
-	Questions     []Question `yaml:"questions"`
+	Key                 string     `yaml:"key"`
+	Curriculum          string     `yaml:"curriculum"`
+	Lesson              string     `yaml:"lesson"`
+	Title               string     `yaml:"title"`
+	Description         string     `yaml:"description"`
+	PassThreshold       int        `yaml:"pass_threshold"`
+	QuestionsPerAttempt int        `yaml:"questions_per_attempt"`
+	Published           bool       `yaml:"published"`
+	Questions           []Question `yaml:"questions"`
 }
 
 type Question struct {

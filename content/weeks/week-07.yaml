@@ -8,53 +8,79 @@ lessons:
     body: |
       ## Week 7: Informative Writing
 
-      Informative (or *expository*) writing **explains or teaches**. Your job is to
-      make something clear to a reader who doesn't already know it.
+      Informative (or *expository*) writing **explains or teaches**. Make something
+      clear to a reader who doesn't already know it.
 
-      ### Organize before you write
-      Good explaining is mostly good *ordering*. Common patterns:
-
+      ### Organize first
       - **How-to / steps:** first, next, then, finally.
       - **Compare:** how two things are alike and different.
       - **Categories:** group related facts together.
 
       ### Be clear, not fancy
-      The goal is understanding, not big words. Short sentences and plain language win.
+      Short sentences and plain words win. And always put facts **in your own words** —
+      read, look away, and explain it like you'd tell a friend.
 
-      ### Putting it in your own words
-      When you learn a fact, **don't copy** it. Read it, look away, and explain it the
-      way you'd tell a friend. That's how you avoid plagiarism *and* actually learn.
-
-      - Source: *"Octopuses have three hearts and blue blood."*
-      - Your words: *An octopus is wild inside — it runs on three hearts, and its
-        blood is actually blue!*
-
-      ### Try it
-      In two or three sentences, teach me **how to do something you're good at**
-      (tie a shoe, beat a level, make a sandwich). Use order words like *first* and *then*.
 assignments:
-  - key: w07-assignment
+  - key: w07-day1
     curriculum: summer-writing-2026
     subject: writing
     lesson: w07-informative
+    sort: 71
     published: true
-    title: "Week 7 Practice — Teach It / Explain It"
+    title: "Week 7 · Day 1 — How-to steps"
     instructions: |
-      Choose **one**:
+      Write clear, numbered steps for something you know well (tie a shoe, make a
+      sandwich). Use order words: first, next, then, finally.
+  - key: w07-day2
+    curriculum: summer-writing-2026
+    subject: writing
+    lesson: w07-informative
+    sort: 72
+    published: true
+    title: "Week 7 · Day 2 — In your own words"
+    instructions: |
+      Find one interesting fact about anything. Copy the source sentence, then rewrite
+      it **completely in your own words** below it.
+  - key: w07-day3
+    curriculum: summer-writing-2026
+    subject: writing
+    lesson: w07-informative
+    sort: 73
+    published: true
+    title: "Week 7 · Day 3 — Compare two things"
+    instructions: |
+      Pick two things you know (two sports, two pets). Write a short paragraph
+      explaining how they are **alike** and how they are **different**.
+  - key: w07-day4
+    curriculum: summer-writing-2026
+    subject: writing
+    lesson: w07-informative
+    sort: 74
+    published: true
+    title: "Week 7 · Day 4 — Mini research"
+    instructions: |
+      Find **two or three facts** about a topic you're curious about. Write them down
+      in your own words, grouped sensibly.
+  - key: w07-day5
+    curriculum: summer-writing-2026
+    subject: writing
+    lesson: w07-informative
+    sort: 75
+    published: true
+    title: "Week 7 · Day 5 — Teach it"
+    instructions: |
+      Turn your Day 1 how-to or Day 4 facts into a clear, organized mini-explainer
+      (one or two paragraphs) that ends with a one-sentence summary. Week 7 showcase.
 
-      1. **How-to guide:** write clear, numbered steps to do something you know well.
-      2. **Mini report:** find **two or three facts** about a topic you're curious
-         about, then explain them **in your own words** (do not copy the source).
-
-      Either way: organize it with a clear order, keep your sentences plain, and end
-      with one sentence that sums it up.
 quizzes:
   - key: w07-quiz
     curriculum: summer-writing-2026
     lesson: w07-informative
+    sort: 7
     published: true
     title: "Week 7 Check — Explaining"
-    pass_threshold: 67
+    pass_threshold: 60
+    questions_per_attempt: 5
     questions:
       - key: q1
         type: multiple_choice
@@ -64,12 +90,39 @@ quizzes:
         explanation: "Expository writing explains."
       - key: q2
         type: true_false
-        prompt: "When you use a fact you read, it's fine to copy it word-for-word into your writing."
+        prompt: "When you use a fact you read, it's fine to copy it word-for-word."
         correct: false
         explanation: "Put facts in your own words — that's how you learn and avoid plagiarism."
       - key: q3
         type: multi_select
-        prompt: "Which words help signal the *order* of steps in a how-to? (pick all that apply)"
+        prompt: "Which words signal the *order* of steps? (pick all)"
         choices: ["first", "next", "then", "purple"]
         correct: ["first", "next", "then"]
         explanation: "Order words guide the reader step by step."
+      - key: q4
+        type: short_answer
+        prompt: "Another name for informative writing that starts with 'ex'."
+        correct: ["expository", "exposition"]
+        explanation: "Expository writing explains."
+      - key: q5
+        type: multiple_choice
+        prompt: "For informative writing, your sentences should mostly be…"
+        choices: ["long and fancy", "clear and plain", "full of big words"]
+        correct: "clear and plain"
+        explanation: "Clarity beats fanciness when you're explaining."
+      - key: q6
+        type: true_false
+        prompt: "Grouping related facts together helps a reader follow your explanation."
+        correct: true
+        explanation: "Good organization makes explanations clear."
+      - key: q7
+        type: multiple_choice
+        prompt: "Putting a fact 'in your own words' helps you…"
+        choices: ["avoid plagiarism and actually learn it", "make it longer", "sound smarter"]
+        correct: "avoid plagiarism and actually learn it"
+        explanation: "Rewriting in your own words builds real understanding."
+      - key: q8
+        type: short_answer
+        prompt: "A set of numbered steps that teaches a task is called a how-____ guide."
+        correct: ["to", "how-to"]
+        explanation: "A how-to guide."

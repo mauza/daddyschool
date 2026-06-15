@@ -11,72 +11,125 @@ lessons:
       A paragraph is a little team of sentences that all work on **one idea**.
 
       ### The shape of a strong paragraph
-      1. **Topic sentence** — tells the reader the one idea (the "headline").
+      1. **Topic sentence** — the one idea (the "headline").
       2. **Supporting details** — facts, examples, or reasons that back it up.
       3. **A closing or bridge** — wraps up or leads into the next idea.
 
       ### Example
-      > **Dogs make great companions for kids.** They are patient when a child is
-      > learning to be gentle, and they love to play the same game over and over. A
-      > dog will also wait by the door every afternoon, just to say hello. *That kind
-      > of loyalty is hard to find.*
+      > **Dogs make great companions for kids.** They are patient while a child learns
+      > to be gentle, and they will play the same game over and over. A dog also waits
+      > by the door every afternoon, just to say hello. *That kind of loyalty is rare.*
 
-      The **bold** sentence is the topic sentence. The middle sentences support it.
-      The *italic* line closes it.
+      ### Flow: a sensible order
+      Put details in an order — time order, or most-to-least important. If a paragraph
+      feels jumbled, you can usually fix it just by reordering the sentences.
 
-      ### Flow: ideas in a sensible order
-      Details should follow an order — time order, or most-to-least important, or
-      general-to-specific. If a paragraph feels jumbled, you can usually fix it just
-      by reordering the sentences.
-
-      ### Try it
-      Here are four jumbled sentences. In what order would you put them?
-
-      - Finally, let it cool and enjoy.
-      - Making toast is simple.
-      - Put the bread in the toaster and push the lever down.
-      - When it pops up, spread on butter.
 assignments:
-  - key: w02-assignment
+  - key: w02-day1
     curriculum: summer-writing-2026
     subject: writing
     lesson: w02-paragraphs
+    sort: 21
     published: true
-    title: "Week 2 Practice — One Tight Paragraph"
+    title: "Week 2 · Day 1 — Spot the topic sentence"
     instructions: |
-      Write **one** focused paragraph (4–6 sentences) about something you know well —
-      a hobby, a pet, a favorite food, a place. It must have:
+      Find three paragraphs in a book you like. For each, **copy out the topic
+      sentence** (the one that states the main idea) and write one line on how the rest
+      of the paragraph supports it.
+  - key: w02-day2
+    curriculum: summer-writing-2026
+    subject: writing
+    lesson: w02-paragraphs
+    sort: 22
+    published: true
+    title: "Week 2 · Day 2 — Topic sentence first"
+    instructions: |
+      Write a paragraph (4–6 sentences) about a hobby you love. Start with a clear
+      **topic sentence**, then add at least **three supporting details**.
+  - key: w02-day3
+    curriculum: summer-writing-2026
+    subject: writing
+    lesson: w02-paragraphs
+    sort: 23
+    published: true
+    title: "Week 2 · Day 3 — Unjumble it"
+    instructions: |
+      Write 5 sentences that tell how to do something simple (make toast, brush a dog),
+      but write them **out of order** on purpose. Then rewrite them in the **right
+      order** and notice how much clearer it reads.
+  - key: w02-day4
+    curriculum: summer-writing-2026
+    subject: writing
+    lesson: w02-paragraphs
+    sort: 24
+    published: true
+    title: "Week 2 · Day 4 — Add a strong closing"
+    instructions: |
+      Take yesterday's or Day 2's paragraph and write **two different closing
+      sentences** for it. Which one feels better, and why?
+  - key: w02-day5
+    curriculum: summer-writing-2026
+    subject: writing
+    lesson: w02-paragraphs
+    sort: 25
+    published: true
+    title: "Week 2 · Day 5 — One tight paragraph"
+    instructions: |
+      Write one polished paragraph about a place you know well, with a clear topic
+      sentence, three supporting details in a sensible order, and a closing sentence.
+      Your Week 2 showcase.
 
-      - a clear **topic sentence** at the start,
-      - at least **three supporting details**, and
-      - a **closing sentence**.
-
-      Bonus: write a second paragraph where you deliberately put the topic sentence
-      at the *end* instead, and notice how it feels different.
 quizzes:
   - key: w02-quiz
     curriculum: summer-writing-2026
     lesson: w02-paragraphs
+    sort: 2
     published: true
     title: "Week 2 Check — Paragraphs"
-    pass_threshold: 67
+    pass_threshold: 60
+    questions_per_attempt: 5
     questions:
       - key: q1
         type: short_answer
-        prompt: "What is the name of the sentence that tells the reader the one main idea of a paragraph? (two words)"
+        prompt: "What is the sentence that states a paragraph's main idea called? (two words)"
         correct: ["topic sentence", "the topic sentence"]
         explanation: "The topic sentence is the paragraph's headline."
       - key: q2
         type: multiple_choice
-        prompt: "A paragraph should mainly be about…"
-        choices:
-          - "as many ideas as possible"
-          - "one main idea"
-          - "whatever comes to mind"
+        prompt: "A single paragraph should mainly be about…"
+        choices: ["as many ideas as possible", "one main idea", "whatever comes to mind"]
         correct: "one main idea"
         explanation: "One paragraph = one idea, supported well."
       - key: q3
         type: true_false
-        prompt: "Putting your details in a sensible order helps a paragraph flow."
+        prompt: "Putting details in a sensible order helps a paragraph flow."
         correct: true
         explanation: "Order (time, importance, etc.) creates flow."
+      - key: q4
+        type: multi_select
+        prompt: "Which parts make up a strong paragraph? (pick all)"
+        choices: ["topic sentence", "supporting details", "a closing", "a rhyme"]
+        correct: ["topic sentence", "supporting details", "a closing"]
+        explanation: "Topic sentence, details, and a closing/bridge."
+      - key: q5
+        type: true_false
+        prompt: "A topic sentence can only ever go at the very start of a paragraph."
+        correct: false
+        explanation: "It usually starts, but it can also end a paragraph for effect."
+      - key: q6
+        type: multiple_choice
+        prompt: "What's the job of supporting details?"
+        choices: ["to introduce a brand-new idea", "to back up the topic sentence", "to end the essay"]
+        correct: "to back up the topic sentence"
+        explanation: "Details prove or explain the main idea."
+      - key: q7
+        type: short_answer
+        prompt: "One word for how smoothly ideas move from sentence to sentence."
+        correct: ["flow", "rhythm"]
+        explanation: "Good order creates flow."
+      - key: q8
+        type: multiple_choice
+        prompt: "Your paragraph feels jumbled. The quickest fix is usually to…"
+        choices: ["add more sentences", "reorder the sentences", "make every sentence longer"]
+        correct: "reorder the sentences"
+        explanation: "Reordering often fixes flow instantly."

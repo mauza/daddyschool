@@ -99,7 +99,8 @@ func cmdExport(args []string) error {
 	quizByKey := map[string]*Quiz{}
 	for _, r := range qzRecs {
 		q := Quiz{Key: gs(r, "key"), Curriculum: curKey[gs(r, "curriculum")], Lesson: lesKey[gs(r, "lesson")],
-			Title: gs(r, "title"), Description: gs(r, "description"), PassThreshold: gi(r, "pass_threshold"), Published: gb(r, "published")}
+			Title: gs(r, "title"), Description: gs(r, "description"), PassThreshold: gi(r, "pass_threshold"),
+			QuestionsPerAttempt: gi(r, "questions_per_attempt"), Published: gb(r, "published")}
 		c.Quizzes = append(c.Quizzes, q)
 		quizByKey[q.Key] = &c.Quizzes[len(c.Quizzes)-1]
 	}

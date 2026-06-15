@@ -7,6 +7,15 @@ import { Badge, Button, Card, ErrorText, Spinner } from "../components/ui";
 
 type Answer = string | string[] | boolean | undefined;
 
+function shuffle<T>(arr: T[]): T[] {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
 export default function QuizPlayer() {
   const { id = "" } = useParams();
   const { user } = useAuth();
@@ -25,7 +34,10 @@ export default function QuizPlayer() {
       try {
         const q = await pb.collection("quizzes").getOne<Quiz>(id);
         setQuiz(q);
-        setQuestions(await pb.collection("questions").getFullList<Question>({ filter: `quiz="${id}"`, sort: "sort" }));
+        const pool = await pb.collection("questions").getFullList<Question>({ filter: `quiz="${id}"`, sort: "sort" });
+        // Show a random subset of the pool each attempt, so retries differ.
+        const n = q.questions_per_attempt;
+        setQuestions(n > 0 && n < pool.length ? shuffle(pool).slice(0, n) : pool);
       } finally {
         setLoading(false);
       }

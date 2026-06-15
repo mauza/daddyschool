@@ -8,67 +8,123 @@ lessons:
     body: |
       ## Week 8: Poetry and Playing with Language
 
-      Poetry is a creative break that secretly sharpens *every* writing skill —
-      especially **word choice**. Poems say a lot with a little.
+      Poetry is a creative break that secretly sharpens **word choice**. Poems say a
+      lot with a little.
 
       ### Imagery
-      An **image** is a word-picture that hits the senses. Poems are full of them.
-
+      An **image** is a word-picture that hits the senses.
       > *The moon is a silver coin / dropped in a pocket of clouds.*
 
-      ### Metaphor and simile
+      ### Simile and metaphor
       - **Simile:** compares using *like* or *as* — *brave **as** a lion*.
       - **Metaphor:** says one thing **is** another — *the classroom **was** a zoo*.
 
-      Both make a reader see something familiar in a fresh way.
+      ### Economy
+      Cut every word that isn't pulling its weight. Poems don't have to rhyme.
 
-      ### Rhythm and economy
-      Poems have a beat (rhythm), and they cut every word that isn't pulling its
-      weight. **Economy** means: if a word isn't doing a job, delete it. Poems don't
-      have to rhyme — many great ones don't.
-
-      ### Try it
-      Finish this metaphor in a surprising way: *"Morning is a ______ that ______."*
 assignments:
-  - key: w08-assignment
+  - key: w08-day1
     curriculum: summer-writing-2026
     subject: writing
     lesson: w08-poetry
+    sort: 81
     published: true
-    title: "Week 8 Practice — Write a Poem"
+    title: "Week 8 · Day 1 — Image bank"
     instructions: |
-      Write a short poem (it does **not** need to rhyme). Requirements:
+      Write five strong **images** (word-pictures) — one for each sense. Don't worry
+      about rhyme; just make each one vivid.
+  - key: w08-day2
+    curriculum: summer-writing-2026
+    subject: writing
+    lesson: w08-poetry
+    sort: 82
+    published: true
+    title: "Week 8 · Day 2 — Similes"
+    instructions: |
+      Write five **similes** (using *like* or *as*) that are fresh and surprising —
+      not ones you've heard before.
+  - key: w08-day3
+    curriculum: summer-writing-2026
+    subject: writing
+    lesson: w08-poetry
+    sort: 83
+    published: true
+    title: "Week 8 · Day 3 — Metaphors"
+    instructions: |
+      Finish three metaphors in a surprising way: "Morning is a ____", "My room is a
+      ____", "Homework is a ____." Each says one thing *is* another.
+  - key: w08-day4
+    curriculum: summer-writing-2026
+    subject: writing
+    lesson: w08-poetry
+    sort: 84
+    published: true
+    title: "Week 8 · Day 4 — Cut it down"
+    instructions: |
+      Write a four-line poem, then cross out **three words** it doesn't need. Notice
+      how much stronger the shorter version feels.
+  - key: w08-day5
+    curriculum: summer-writing-2026
+    subject: writing
+    lesson: w08-poetry
+    sort: 85
+    published: true
+    title: "Week 8 · Day 5 — Your poem"
+    instructions: |
+      Write a short poem (no rhyme required) with at least **two images** and **one
+      simile or metaphor**, and no wasted words. Week 8 showcase.
 
-      - at least **two strong images** (word-pictures using the senses),
-      - at least **one simile or metaphor**, and
-      - no wasted words — cut anything that isn't pulling its weight.
-
-      Try writing it once, then crossing out three words you don't need. Notice how
-      much stronger it gets.
 quizzes:
   - key: w08-quiz
     curriculum: summer-writing-2026
     lesson: w08-poetry
+    sort: 8
     published: true
     title: "Week 8 Check — Poetry"
-    pass_threshold: 67
+    pass_threshold: 60
+    questions_per_attempt: 5
     questions:
       - key: q1
         type: multiple_choice
         prompt: "Which one is a *simile*?"
-        choices:
-          - "The classroom was a zoo."
-          - "She was as brave as a lion."
-          - "The moon glowed."
+        choices: ["The classroom was a zoo.", "She was as brave as a lion.", "The moon glowed."]
         correct: "She was as brave as a lion."
         explanation: "A simile compares using 'like' or 'as'."
       - key: q2
         type: short_answer
-        prompt: "What do we call a comparison that says one thing IS another (without 'like' or 'as')? (one word)"
+        prompt: "A comparison that says one thing IS another (no 'like'/'as') is a ____."
         correct: ["metaphor", "a metaphor"]
         explanation: "A metaphor: 'the classroom was a zoo.'"
       - key: q3
         type: true_false
         prompt: "A poem must rhyme to be a real poem."
         correct: false
-        explanation: "Plenty of great poems don't rhyme — imagery and rhythm matter more."
+        explanation: "Many great poems don't rhyme — imagery and rhythm matter more."
+      - key: q4
+        type: multiple_choice
+        prompt: "An 'image' in poetry is…"
+        choices: ["a drawing", "a word-picture that hits the senses", "the title"]
+        correct: "a word-picture that hits the senses"
+        explanation: "Imagery paints with words."
+      - key: q5
+        type: short_answer
+        prompt: "Two words: a simile usually compares using 'like' or '____'."
+        correct: ["as"]
+        explanation: "Brave *as* a lion."
+      - key: q6
+        type: multiple_choice
+        prompt: "'Cut every word that isn't pulling its weight' is about which idea?"
+        choices: ["rhyme", "economy", "rhythm"]
+        correct: "economy"
+        explanation: "Economy means saying more with fewer words."
+      - key: q7
+        type: true_false
+        prompt: "'My room is a disaster zone' is a metaphor."
+        correct: true
+        explanation: "It says one thing *is* another, with no 'like'/'as'."
+      - key: q8
+        type: multiple_choice
+        prompt: "Which best uses *imagery*?"
+        choices: ["It was cold.", "Frost laced the window like spilled sugar.", "The weather was bad."]
+        correct: "Frost laced the window like spilled sugar."
+        explanation: "It creates a sensory word-picture (and a simile!)."

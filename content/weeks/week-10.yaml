@@ -8,70 +8,122 @@ lessons:
     body: |
       ## Week 10: The Big Project
 
-      This is the finale. You'll pull everything together into one **polished,
-      published** piece that you're proud of.
+      The finale. Pull everything together into one **polished, published** piece
+      you're proud of, a step each day.
 
-      ### Step 1 — Choose your genre
-      Pick your favorite kind of writing from this summer:
-      a **story**, a **descriptive piece**, a **persuasive essay**, a **how-to**, or
-      a **poem**. Pick what you *enjoyed* most.
+      1. **Choose a genre** you loved this summer (story, description, persuasion,
+         how-to, or poem).
+      2. **Draft** without stopping to fix.
+      3. **Revise** the big ideas, then **edit** the small stuff.
+      4. **Publish:** give it a title, make a clean copy, and share it aloud.
 
-      ### Step 2 — Draft
-      Write your first draft without stopping to fix things. Get it all out. Remember
-      everything you've learned: strong sentences, vivid details, show-don't-tell,
-      one idea per paragraph, voice.
+      You started the summer making single sentences stronger. Now you're publishing a
+      finished piece. Be proud of it. 🎉
 
-      ### Step 3 — Revise, then edit
-      Use your Week 9 checklist. Revise the big stuff first. Then edit the small
-      stuff. Read it aloud.
-
-      ### Step 4 — "Publish"
-      Make a clean final copy. Give it a title. Then **share it** — read it aloud to
-      the family. That's what writers do: they put their work into the world.
-
-      You started this summer making single sentences stronger. Now you're publishing
-      a finished piece. That's real growth. Be proud of it.
 assignments:
-  - key: w10-assignment
+  - key: w10-day1
     curriculum: summer-writing-2026
     subject: writing
     lesson: w10-big-project
+    sort: 101
     published: true
-    title: "Week 10 Final Project — Write, Revise, Publish"
+    title: "Week 10 · Day 1 — Choose & plan"
     instructions: |
-      Create your polished final piece, start to finish:
+      Choose the genre you enjoyed most this summer and what your piece will be about.
+      Jot a quick plan (a few bullet points or a rough shape).
+  - key: w10-day2
+    curriculum: summer-writing-2026
+    subject: writing
+    lesson: w10-big-project
+    sort: 102
+    published: true
+    title: "Week 10 · Day 2 — Draft"
+    instructions: |
+      Write your **first draft** start to finish. Don't stop to fix anything — just
+      get it all out on the page.
+  - key: w10-day3
+    curriculum: summer-writing-2026
+    subject: writing
+    lesson: w10-big-project
+    sort: 103
+    published: true
+    title: "Week 10 · Day 3 — Revise"
+    instructions: |
+      Use your Week 9 checklist to **revise** the big ideas: strong opening, one idea
+      per paragraph, show-don't-tell, cut the dead weight.
+  - key: w10-day4
+    curriculum: summer-writing-2026
+    subject: writing
+    lesson: w10-big-project
+    sort: 104
+    published: true
+    title: "Week 10 · Day 4 — Edit & polish"
+    instructions: |
+      **Edit** the small stuff — spelling, grammar, punctuation. Read it aloud and fix
+      every spot you stumble on. Then give it a **title**.
+  - key: w10-day5
+    curriculum: summer-writing-2026
+    subject: writing
+    lesson: w10-big-project
+    sort: 105
+    published: true
+    title: "Week 10 · Day 5 — Publish & celebrate"
+    instructions: |
+      Make a clean final copy and **submit your finished, titled piece** here, plus one
+      sentence about what you're most proud of. Then read it aloud to the family. 🎉
+      Your final showcase!
 
-      1. **Choose a genre** you loved this summer.
-      2. **Draft** it (don't stop to fix — just write).
-      3. **Revise** the big ideas, then **edit** the small stuff, then read it aloud.
-      4. **Publish:** give it a **title**, make a clean copy, and read it to the family.
-
-      Turn in your finished, titled piece below — and one sentence about what you're
-      most proud of in it. 🎉
 quizzes:
   - key: w10-quiz
     curriculum: summer-writing-2026
     lesson: w10-big-project
+    sort: 10
     published: true
     title: "Week 10 Check — Bringing It Together"
-    pass_threshold: 67
+    pass_threshold: 60
+    questions_per_attempt: 5
     questions:
       - key: q1
         type: multiple_choice
         prompt: "What's the best order for finishing a polished piece?"
-        choices:
-          - "Edit, then draft, then revise"
-          - "Draft, then revise, then edit"
-          - "Publish, then draft, then revise"
-        correct: "Draft, then revise, then edit"
+        choices: ["Edit, draft, revise", "Draft, revise, edit", "Publish, draft, revise"]
+        correct: "Draft, revise, edit"
         explanation: "Draft it, revise the big ideas, then edit the small stuff."
       - key: q2
         type: true_false
         prompt: "Sharing your finished writing with a reader is part of 'publishing' it."
         correct: true
-        explanation: "Publishing means putting your work into the world — even reading it aloud counts."
+        explanation: "Publishing means putting your work into the world."
       - key: q3
         type: short_answer
-        prompt: "Before you publish, it helps to read your piece ______ to catch anything that stumbles. (one word)"
-        correct: ["aloud", "out loud", "loud"]
-        explanation: "Read it aloud one last time."
+        prompt: "Before you publish, read your piece ____ one last time. (one word)"
+        correct: ["aloud", "loud"]
+        explanation: "Read it aloud to catch stumbles."
+      - key: q4
+        type: multi_select
+        prompt: "Which writing tools should show up in your final piece? (pick all)"
+        choices: ["strong sentences", "vivid details", "one idea per paragraph", "as many big words as possible"]
+        correct: ["strong sentences", "vivid details", "one idea per paragraph"]
+        explanation: "Everything you practiced — minus the showing off with big words."
+      - key: q5
+        type: true_false
+        prompt: "A first draft should be perfect on the first try."
+        correct: false
+        explanation: "Draft freely; the magic is in revising and editing."
+      - key: q6
+        type: multiple_choice
+        prompt: "What's a good final step before publishing?"
+        choices: ["delete it", "give it a title and a clean copy", "make it twice as long"]
+        correct: "give it a title and a clean copy"
+        explanation: "A title and a clean copy make it feel finished."
+      - key: q7
+        type: short_answer
+        prompt: "Fixing the *big ideas* of your draft is called ____."
+        correct: ["revising", "revision"]
+        explanation: "Revise big, edit small."
+      - key: q8
+        type: multiple_choice
+        prompt: "Which should you do *first* in the final week?"
+        choices: ["publish", "choose a genre and plan", "edit punctuation"]
+        correct: "choose a genre and plan"
+        explanation: "Plan, draft, revise, edit, publish — in that order."

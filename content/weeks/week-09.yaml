@@ -8,71 +8,120 @@ lessons:
     body: |
       ## Week 9: Revision and Editing
 
-      Here's the big secret of writing: **good writing is rewriting.** First drafts
-      are *supposed* to be rough. The magic happens after.
+      The big secret of writing: **good writing is rewriting.** First drafts are
+      *supposed* to be rough.
 
-      ### Revising vs. editing — they're different jobs
-      - **Revising** is about **big ideas**: Is it clear? Is anything missing or
-        boring? Should I cut, add, or reorder whole sentences and paragraphs?
-      - **Editing** is about **small fixes**: spelling, grammar, punctuation, typos.
+      ### Two different jobs
+      - **Revising** = the **big ideas**: is it clear? cut, add, or reorder whole
+        sentences and paragraphs.
+      - **Editing** = the **small fixes**: spelling, grammar, punctuation.
 
-      Always **revise first, edit last.** (No point fixing the spelling of a sentence
-      you're about to delete.)
+      Always **revise first, edit last.** And **read it aloud** — your ear catches what
+      your eye misses.
 
-      ### A simple revision checklist
-      1. Does the **beginning** grab the reader?
-      2. Is every paragraph about **one idea**?
-      3. Did I **show** instead of **tell** the important moments?
-      4. Are there **boring or repeated words** to swap out?
-      5. Can I **cut** anything that isn't pulling its weight?
-
-      ### Read it aloud
-      Your ear catches what your eye misses. If you stumble while reading aloud, a
-      reader will stumble too — fix that spot.
-
-      ### Try it
-      Take one sentence from an earlier week and revise it **twice** to make it stronger.
 assignments:
-  - key: w09-assignment
+  - key: w09-day1
     curriculum: summer-writing-2026
     subject: writing
     lesson: w09-revision
+    sort: 91
     published: true
-    title: "Week 9 Practice — Make It Better"
+    title: "Week 9 · Day 1 — Revise vs. edit"
     instructions: |
-      Pick one piece you wrote earlier this summer (your story, a paragraph, the
-      persuasive piece). **Revise it**, then **edit it**.
+      Make two lists from a piece you wrote earlier: things to **revise** (big ideas)
+      and things to **edit** (spelling, grammar). Don't fix them yet — just sort them.
+  - key: w09-day2
+    curriculum: summer-writing-2026
+    subject: writing
+    lesson: w09-revision
+    sort: 92
+    published: true
+    title: "Week 9 · Day 2 — Strengthen sentences"
+    instructions: |
+      Take five sentences from an old piece and rewrite each one to be stronger
+      (vivid, varied, show-don't-tell). This is revising at the sentence level.
+  - key: w09-day3
+    curriculum: summer-writing-2026
+    subject: writing
+    lesson: w09-revision
+    sort: 93
+    published: true
+    title: "Week 9 · Day 3 — Cut and reorder"
+    instructions: |
+      Find a paragraph you can improve. **Cut** anything that isn't pulling its weight,
+      and **reorder** sentences if it helps the flow.
+  - key: w09-day4
+    curriculum: summer-writing-2026
+    subject: writing
+    lesson: w09-revision
+    sort: 94
+    published: true
+    title: "Week 9 · Day 4 — Edit pass"
+    instructions: |
+      Now do an **editing** pass on the same piece: fix spelling, grammar, and
+      punctuation. Read it aloud and fix anything you stumble over.
+  - key: w09-day5
+    curriculum: summer-writing-2026
+    subject: writing
+    lesson: w09-revision
+    sort: 95
+    published: true
+    title: "Week 9 · Day 5 — Before & after"
+    instructions: |
+      Submit your **improved version** plus a few sentences on **what you changed and
+      why**. Read the final version aloud one more time. Week 9 showcase.
 
-      Submit two things:
-      - your **improved version**, and
-      - a few sentences describing **what you changed and why** (e.g. "I cut a boring
-        paragraph, added dialogue, and fixed three spelling mistakes").
-
-      Read your final version aloud before you turn it in.
 quizzes:
   - key: w09-quiz
     curriculum: summer-writing-2026
     lesson: w09-revision
+    sort: 9
     published: true
     title: "Week 9 Check — Revising"
-    pass_threshold: 67
+    pass_threshold: 60
+    questions_per_attempt: 5
     questions:
       - key: q1
         type: multiple_choice
         prompt: "Which task is *editing* (not revising)?"
-        choices:
-          - "Reordering paragraphs so the story makes more sense"
-          - "Fixing spelling and punctuation mistakes"
-          - "Cutting a whole boring section"
-        correct: "Fixing spelling and punctuation mistakes"
+        choices: ["Reordering paragraphs for sense", "Fixing spelling and punctuation", "Cutting a boring section"]
+        correct: "Fixing spelling and punctuation"
         explanation: "Editing is the small fixes; revising is the big ideas."
       - key: q2
         type: true_false
-        prompt: "It's smart to revise the big ideas first and save editing (spelling/grammar) for last."
+        prompt: "It's smart to revise big ideas first and save editing for last."
         correct: true
         explanation: "Don't polish sentences you might delete — revise first."
       - key: q3
         type: short_answer
-        prompt: "Reading your work out ______ helps you catch mistakes your eyes skip over. (one word)"
-        correct: ["aloud", "loud", "out loud"]
+        prompt: "Reading your work out ____ helps you catch mistakes your eyes skip. (one word)"
+        correct: ["loud", "aloud"]
         explanation: "Reading aloud catches stumbles."
+      - key: q4
+        type: multiple_choice
+        prompt: "Which is *revising* (the big ideas)?"
+        choices: ["fixing a comma", "cutting a whole boring paragraph", "correcting a spelling"]
+        correct: "cutting a whole boring paragraph"
+        explanation: "Revising changes the big stuff."
+      - key: q5
+        type: true_false
+        prompt: "A rough first draft means you're a bad writer."
+        correct: false
+        explanation: "First drafts are supposed to be rough — that's normal."
+      - key: q6
+        type: short_answer
+        prompt: "Finish the saying: 'Good writing is ____.'"
+        correct: ["rewriting", "revising"]
+        explanation: "Good writing is rewriting."
+      - key: q7
+        type: multi_select
+        prompt: "Which belong to *editing*? (pick all)"
+        choices: ["spelling", "grammar", "punctuation", "reordering whole paragraphs"]
+        correct: ["spelling", "grammar", "punctuation"]
+        explanation: "Editing = small fixes; reordering paragraphs is revising."
+      - key: q8
+        type: multiple_choice
+        prompt: "Why revise before you edit?"
+        choices: ["editing is more fun", "no point polishing text you may delete", "it's faster to type"]
+        correct: "no point polishing text you may delete"
+        explanation: "Fix the big stuff first, then the small."

@@ -121,7 +121,8 @@ func buildGroups(c *Content, dir string) []group {
 	for _, x := range c.Quizzes {
 		qz.items = append(qz.items, ditem{key: x.Key, fields: map[string]interface{}{
 			"key": x.Key, "title": x.Title, "description": x.Description,
-			"pass_threshold": x.PassThreshold, "published": x.Published,
+			"pass_threshold": x.PassThreshold, "questions_per_attempt": x.QuestionsPerAttempt,
+			"published": x.Published,
 		}, rels: []rel{{"curriculum", "curricula", x.Curriculum}, {"lesson", "lessons", x.Lesson}}})
 		for _, q := range x.Questions {
 			points := q.Points

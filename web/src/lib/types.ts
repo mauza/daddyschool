@@ -64,6 +64,7 @@ export interface Quiz extends RecordModel {
   title: string;
   description: string;
   pass_threshold: number;
+  questions_per_attempt: number;
   published: boolean;
   curriculum: string;
   lesson: string;

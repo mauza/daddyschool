@@ -8,73 +8,121 @@ lessons:
     body: |
       ## Week 4: Narrative Writing
 
-      A story is the oldest kind of writing. This week you start one and carry it
-      all week.
+      A story is the oldest kind of writing. This week you build one, a little each day.
 
-      ### Story structure: beginning, middle, end
+      ### Story structure
       - **Beginning** — meet the character and their normal world.
-      - **Middle** — a **conflict** (a problem, a goal, an obstacle) makes things hard.
-      - **End** — the conflict is resolved, and the character has changed a little.
+      - **Middle** — a **conflict** (a problem or obstacle) makes things hard.
+      - **End** — the conflict resolves, and the character has changed a little.
 
-      ### The three ingredients of any story
+      ### The three ingredients
       1. **Character** — who it happens to (give them a *want*).
-      2. **Setting** — where and when it happens.
-      3. **Conflict** — what gets in the way of the want. *No conflict = no story.*
+      2. **Setting** — where and when.
+      3. **Conflict** — what gets in the way. *No conflict = no story.*
 
-      ### Example seed
-      > *Maya wanted to win the neighborhood bike race (character + want). But the
-      > morning of the race, her chain snapped on the steepest hill (conflict)...*
-
-      You can already feel the story pulling forward. That pull is conflict doing
-      its job.
-
-      ### Try it
-      Invent a character and write one sentence that gives them a clear **want**, and
-      one sentence that gives them a **problem** in the way of it.
 assignments:
-  - key: w04-assignment
+  - key: w04-day1
     curriculum: summer-writing-2026
     subject: writing
     lesson: w04-narrative
+    sort: 41
     published: true
-    title: "Week 4 Project — Start a Short Story"
+    title: "Week 4 · Day 1 — Build a character"
     instructions: |
-      Begin a short story you will keep working on this week. Today, write the
-      **beginning**: introduce your character, show their normal world, and hint at
-      what they **want**.
+      Invent a main character. Write a few sentences: their name, one thing they
+      **want**, and one thing they're afraid of. Make them feel real.
+  - key: w04-day2
+    curriculum: summer-writing-2026
+    subject: writing
+    lesson: w04-narrative
+    sort: 42
+    published: true
+    title: "Week 4 · Day 2 — Set the scene"
+    instructions: |
+      Write the **beginning** of your story: show your character in their normal world
+      (where and when), and hint at what they want. One or two paragraphs.
+  - key: w04-day3
+    curriculum: summer-writing-2026
+    subject: writing
+    lesson: w04-narrative
+    sort: 43
+    published: true
+    title: "Week 4 · Day 3 — Add the conflict"
+    instructions: |
+      Now make life hard. Write the **middle**: introduce the problem or obstacle that
+      gets in the way of what your character wants.
+  - key: w04-day4
+    curriculum: summer-writing-2026
+    subject: writing
+    lesson: w04-narrative
+    sort: 44
+    published: true
+    title: "Week 4 · Day 4 — The turning point"
+    instructions: |
+      Write the most exciting moment, where your character faces the conflict head-on.
+      What do they try? What happens?
+  - key: w04-day5
+    curriculum: summer-writing-2026
+    subject: writing
+    lesson: w04-narrative
+    sort: 45
+    published: true
+    title: "Week 4 · Day 5 — Stick the ending"
+    instructions: |
+      Write the **end**: resolve the conflict and show how your character has changed
+      a little. Then read your whole story aloud. Week 4 showcase.
 
-      Make sure we learn:
-      - **who** the main character is,
-      - **where/when** the story happens, and
-      - the **conflict** that's about to make life hard.
-
-      Aim for one to three paragraphs. You'll continue it later — leave yourself
-      somewhere exciting to pick up.
 quizzes:
   - key: w04-quiz
     curriculum: summer-writing-2026
     lesson: w04-narrative
+    sort: 4
     published: true
     title: "Week 4 Check — Storytelling"
-    pass_threshold: 67
+    pass_threshold: 60
+    questions_per_attempt: 5
     questions:
       - key: q1
         type: short_answer
-        prompt: "What do we call the problem or obstacle that drives a story forward? (one word)"
+        prompt: "What do we call the problem or obstacle that drives a story? (one word)"
         correct: ["conflict", "the conflict"]
         explanation: "Conflict is what makes a story a story."
       - key: q2
         type: multi_select
-        prompt: "Which three are the core ingredients of a story?"
+        prompt: "Which three are the core ingredients of a story? (pick all)"
         choices: ["character", "setting", "conflict", "rhyme"]
         correct: ["character", "setting", "conflict"]
         explanation: "Character, setting, and conflict."
       - key: q3
         type: multiple_choice
-        prompt: "In a classic story shape, the character usually…"
-        choices:
-          - "stays exactly the same"
-          - "changes a little by the end"
-          - "never faces a problem"
-        correct: "changes a little by the end"
+        prompt: "By the end of a classic story, the character usually…"
+        choices: ["stays exactly the same", "changes a little", "disappears"]
+        correct: "changes a little"
         explanation: "Facing the conflict changes the character."
+      - key: q4
+        type: multiple_choice
+        prompt: "Which belongs in the *beginning* of a story?"
+        choices: ["the final battle", "meeting the character and their normal world", "the lesson learned"]
+        correct: "meeting the character and their normal world"
+        explanation: "Beginnings introduce character and setting."
+      - key: q5
+        type: true_false
+        prompt: "A good story can have no conflict at all."
+        correct: false
+        explanation: "Without conflict there's no story — just events."
+      - key: q6
+        type: short_answer
+        prompt: "Where and when a story happens is called the ____."
+        correct: ["setting", "the setting"]
+        explanation: "Setting = where and when."
+      - key: q7
+        type: multiple_choice
+        prompt: "Giving your character a clear *want* mostly helps because…"
+        choices: ["it fills space", "it gives the story direction and tension", "it makes the story longer"]
+        correct: "it gives the story direction and tension"
+        explanation: "A want + an obstacle pulls the story forward."
+      - key: q8
+        type: true_false
+        prompt: "The three parts of a basic story are beginning, middle, and end."
+        correct: true
+        explanation: "Beginning, middle, end."

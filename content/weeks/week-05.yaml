@@ -8,66 +8,87 @@ lessons:
     body: |
       ## Week 5: Dialogue and Voice
 
-      Good dialogue makes characters feel alive. This week: how to **punctuate** it
-      and how to give each character a **distinct voice**.
+      Good dialogue makes characters feel alive.
 
-      ### The rules of punctuating dialogue
-      - Put the spoken words inside **quotation marks**: `"Let's go," she said.`
-      - The comma/period/question mark goes **inside** the quotation marks.
+      ### Punctuating dialogue
+      - Spoken words go inside **quotation marks**: `"Let's go," she said.`
+      - The comma/period goes **inside** the quotation marks.
       - Start a **new paragraph** each time a different person speaks.
 
-      Example:
-      > "Where have you been?" asked Dad.
-      >
-      > "Nowhere," I said, hiding the muddy shoes behind my back.
+      ### Distinct voices
+      A little kid, a grumpy coach, and a scientist would all say "it's raining"
+      differently. Let each character's word choices reveal who they are.
 
-      ### Let characters sound different
-      People don't all talk the same way. A little kid, a grumpy coach, and a
-      scientist would say "it's raining" very differently:
+      ### Your voice
+      Your **voice** is how *your* writing sounds — your words, rhythm, and humor. You
+      build it by writing a lot and reading it back.
 
-      - Kid: *"It's all wet outside! No fair!"*
-      - Coach: *"Rain or shine, we run. Move it."*
-      - Scientist: *"Precipitation again. Fascinating."*
-
-      ### Voice = your style
-      Your **voice** is how *your* writing sounds — the words you pick, your rhythm,
-      your sense of humor. You build it by writing a lot and reading it back.
-
-      ### Try it
-      Write one line of dialogue, punctuated correctly, for a character who is trying
-      *not* to sound scared.
 assignments:
-  - key: w05-assignment
+  - key: w05-day1
     curriculum: summer-writing-2026
     subject: writing
     lesson: w05-dialogue-voice
+    sort: 51
     published: true
-    title: "Week 5 Practice — A Conversation"
+    title: "Week 5 · Day 1 — Punctuation practice"
     instructions: |
-      Write a short conversation (at least **6 lines** of dialogue) between two
-      characters who **want different things** — so there's a little tension.
+      Write five lines of dialogue, each punctuated correctly (quotation marks, commas
+      inside, a speaker tag). Mix in a question and an exclamation.
+  - key: w05-day2
+    curriculum: summer-writing-2026
+    subject: writing
+    lesson: w05-dialogue-voice
+    sort: 52
+    published: true
+    title: "Week 5 · Day 2 — Three voices"
+    instructions: |
+      Write the same sentence ("It's raining again") said by **three different
+      characters** — make each one sound clearly different from the others.
+  - key: w05-day3
+    curriculum: summer-writing-2026
+    subject: writing
+    lesson: w05-dialogue-voice
+    sort: 53
+    published: true
+    title: "Week 5 · Day 3 — New speaker, new line"
+    instructions: |
+      Write a short back-and-forth between two characters (at least 6 lines), starting
+      a **new paragraph** every time the speaker changes.
+  - key: w05-day4
+    curriculum: summer-writing-2026
+    subject: writing
+    lesson: w05-dialogue-voice
+    sort: 54
+    published: true
+    title: "Week 5 · Day 4 — Tension talk"
+    instructions: |
+      Write a conversation between two characters who **want different things**. Don't
+      have them say their feelings outright — let the tension show in what they say.
+  - key: w05-day5
+    curriculum: summer-writing-2026
+    subject: writing
+    lesson: w05-dialogue-voice
+    sort: 55
+    published: true
+    title: "Week 5 · Day 5 — Drop it in"
+    instructions: |
+      Take your Week 4 story (or start fresh) and add a polished, correctly punctuated
+      conversation where the two characters sound clearly different. Week 5 showcase.
 
-      Requirements:
-      - punctuate every line correctly,
-      - start a new paragraph for each new speaker, and
-      - make the two characters sound clearly *different* from each other.
-
-      Tip: you can drop this conversation right into the story you started in Week 4.
 quizzes:
   - key: w05-quiz
     curriculum: summer-writing-2026
     lesson: w05-dialogue-voice
+    sort: 5
     published: true
     title: "Week 5 Check — Dialogue"
-    pass_threshold: 67
+    pass_threshold: 60
+    questions_per_attempt: 5
     questions:
       - key: q1
         type: multiple_choice
         prompt: "Which line is punctuated correctly?"
-        choices:
-          - '"Let''s go," she said.'
-          - '"Let''s go" she said.'
-          - 'Let''s go, "she said".'
+        choices: ['"Let''s go," she said.', '"Let''s go" she said.', 'Let''s go, "she said".']
         correct: '"Let''s go," she said.'
         explanation: "The comma goes inside the quotation marks, before the tag."
       - key: q2
@@ -77,6 +98,33 @@ quizzes:
         explanation: "New speaker, new paragraph — it keeps dialogue clear."
       - key: q3
         type: short_answer
-        prompt: "What word means the personal style and sound of a writer's own writing? (one word)"
-        correct: ["voice", "your voice", "authors voice"]
+        prompt: "What word means a writer's own personal style and sound? (one word)"
+        correct: ["voice"]
         explanation: "Voice is your writing's personality."
+      - key: q4
+        type: multiple_choice
+        prompt: "Where does the comma go here: \"I'm coming__ he yelled.\"?"
+        choices: ["inside the quotation marks", "outside the quotation marks", "you don't need one"]
+        correct: "inside the quotation marks"
+        explanation: "\"I'm coming,\" he yelled."
+      - key: q5
+        type: true_false
+        prompt: "Every character in a story should sound exactly the same."
+        correct: false
+        explanation: "Distinct voices make characters feel real."
+      - key: q6
+        type: multiple_choice
+        prompt: "Spoken words in dialogue go inside…"
+        choices: ["parentheses", "quotation marks", "brackets"]
+        correct: "quotation marks"
+        explanation: "Quotation marks signal speech."
+      - key: q7
+        type: true_false
+        prompt: "Strong dialogue often shows feelings through *what characters say*, rather than naming the feeling."
+        correct: true
+        explanation: "Let the words carry the emotion."
+      - key: q8
+        type: short_answer
+        prompt: "When a new person starts speaking, you start a new ____."
+        correct: ["paragraph", "line"]
+        explanation: "New speaker, new paragraph."

@@ -9,56 +9,84 @@ lessons:
       ## Week 3: Descriptive Writing
 
       Descriptive writing makes a reader feel like they are *there*. The secret is
-      **specific details** and the **five senses**.
+      **specific details** and the **five senses**: sight, sound, smell, taste, touch.
 
-      ### Use all five senses
-      Most writers only use sight. You can stand out by adding the others:
+      ### Use more than your eyes
+      Most writers only describe what things look like. Stand out by adding what they
+      *sound*, *smell*, and *feel* like.
 
-      - **See:** chipped blue paint on the fence
-      - **Hear:** the screen door banging in the wind
-      - **Smell:** cut grass and hot pavement
-      - **Touch:** the splintery old railing
-      - **Taste:** lemonade so sour it makes your cheeks pinch
+      ### Trade vague for specific
+      - *a big dog* → *a Great Dane the size of a pony*
+      - *good food* → *warm cinnamon rolls dripping with icing*
 
-      ### Trade vague words for specific ones
-      Vague words make a blurry picture. Specific words make a sharp one.
-
-      - Vague: *a big dog* → Specific: *a Great Dane the size of a pony*
-      - Vague: *good food* → Specific: *warm cinnamon rolls dripping with icing*
-      - Vague: *she walked* → Specific: *she shuffled / marched / tiptoed*
-
-      ### Try it
-      Describe your kitchen using **at least three different senses**. Don't just
-      tell me what it looks like — what does it *smell* and *sound* like in the morning?
 assignments:
-  - key: w03-assignment
+  - key: w03-day1
     curriculum: summer-writing-2026
     subject: writing
     lesson: w03-descriptive
+    sort: 31
     published: true
-    title: "Week 3 Practice — Paint a Place"
+    title: "Week 3 · Day 1 — Five-sense list"
     instructions: |
-      Choose a place you know well (your bedroom, a park, grandma's house). Write a
-      vivid description of it — about 6–10 sentences — using **at least four of the
-      five senses**.
+      Pick one place (your kitchen, a park). Make a list with all **five senses** —
+      one or two specific details for each: see, hear, smell, taste, touch.
+  - key: w03-day2
+    curriculum: summer-writing-2026
+    subject: writing
+    lesson: w03-descriptive
+    sort: 32
+    published: true
+    title: "Week 3 · Day 2 — Describe an object"
+    instructions: |
+      Choose one small object near you and describe it in 4–6 sentences so well that
+      someone could picture it without seeing it. Use at least **three senses**.
+  - key: w03-day3
+    curriculum: summer-writing-2026
+    subject: writing
+    lesson: w03-descriptive
+    sort: 33
+    published: true
+    title: "Week 3 · Day 3 — Specific-word swap"
+    instructions: |
+      Write 4 sentences about a person you know, then go back and replace every vague
+      word with a vivid, specific one. No *big*, *nice*, or *good* allowed.
+  - key: w03-day4
+    curriculum: summer-writing-2026
+    subject: writing
+    lesson: w03-descriptive
+    sort: 34
+    published: true
+    title: "Week 3 · Day 4 — Same place, two moods"
+    instructions: |
+      Describe the same place twice: once so it feels **warm and happy**, once so it
+      feels **lonely or spooky** — using only details (no naming the mood).
+  - key: w03-day5
+    curriculum: summer-writing-2026
+    subject: writing
+    lesson: w03-descriptive
+    sort: 35
+    published: true
+    title: "Week 3 · Day 5 — Paint a place"
+    instructions: |
+      Write a polished description of a place you love (6–10 sentences) using at least
+      **four of the five senses**. Bold the three strongest details. Week 3 showcase.
 
-      Rule for this one: no boring words allowed. Replace every *big*, *nice*,
-      *good*, or *walked* with something specific. Underline (or **bold**) the three
-      strongest details you wrote.
 quizzes:
   - key: w03-quiz
     curriculum: summer-writing-2026
     lesson: w03-descriptive
+    sort: 3
     published: true
     title: "Week 3 Check — Description"
-    pass_threshold: 67
+    pass_threshold: 60
+    questions_per_attempt: 5
     questions:
       - key: q1
         type: multi_select
-        prompt: "Which of these are one of the five senses we use in descriptive writing? (pick all that apply)"
+        prompt: "Which of these are among the five senses? (pick all)"
         choices: ["sight", "sound", "smell", "imagination"]
         correct: ["sight", "sound", "smell"]
-        explanation: "The five senses are sight, sound, smell, taste, and touch."
+        explanation: "The five senses: sight, sound, smell, taste, touch."
       - key: q2
         type: multiple_choice
         prompt: "Which phrase is the most *specific*?"
@@ -67,6 +95,33 @@ quizzes:
         explanation: "Specific details create a sharp picture."
       - key: q3
         type: true_false
-        prompt: "Good description usually leans only on what things look like."
+        prompt: "Strong description usually leans only on how things look."
         correct: false
-        explanation: "Using smell, sound, taste, and touch makes writing come alive."
+        explanation: "Sound, smell, taste, and touch make writing come alive."
+      - key: q4
+        type: short_answer
+        prompt: "How many senses can you use to describe something? (a number word or digit)"
+        correct: ["five", "5"]
+        explanation: "All five senses are available to you."
+      - key: q5
+        type: multiple_choice
+        prompt: "Which detail appeals to the sense of *sound*?"
+        choices: ["the chipped blue paint", "the screen door banging in the wind", "the splintery railing"]
+        correct: "the screen door banging in the wind"
+        explanation: "Banging is something you hear."
+      - key: q6
+        type: multiple_choice
+        prompt: "Which is the best replacement for 'she walked'?"
+        choices: ["she went", "she shuffled", "she moved"]
+        correct: "she shuffled"
+        explanation: "Specific verbs show *how* she moved."
+      - key: q7
+        type: true_false
+        prompt: "You can suggest a mood (cozy, spooky) using only sensory details, without naming it."
+        correct: true
+        explanation: "Details can carry mood all by themselves — that's showing."
+      - key: q8
+        type: short_answer
+        prompt: "The sense connected to your nose is ____."
+        correct: ["smell"]
+        explanation: "Smell is a powerful, often-forgotten detail."
