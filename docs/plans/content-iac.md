@@ -53,7 +53,8 @@ schools:
   - key: homeschool-2026
     name: Mau Homeschool 2026
     curriculum: science-9
-    join_code: SCI-9-2026        # students enter this to enroll; keep it private
+    join_code: SCI-9-2026        # students enroll with this
+    teacher_code: SCI-9-TEACH    # teachers enroll with this (optional)
     active: true
 
 # content/subjects.yaml
@@ -96,6 +97,7 @@ quizzes:
     lesson: newtons-laws        # passing completes the lesson (open Q #3)
     title: Newton's Laws Quiz
     pass_threshold: 70
+    questions_per_attempt: 5    # show 5 random questions from the pool each attempt (0 = all)
     questions:
       - key: q1
         type: multiple_choice            # multiple_choice | multi_select | true_false | short_answer
@@ -116,7 +118,9 @@ quizzes:
 
 `questions` nest under their quiz for authoring; `schoolctl` flattens them into the
 `questions` collection keyed `<quiz-key>:<question-key>`. `correct` lands in the **hidden**
-`correct_answer` field, never sent to a student.
+`correct_answer` field, never sent to a student. Author a larger pool than
+`questions_per_attempt` so retries show different questions. `short_answer` answers are
+**fuzzy-matched** (small typos still count), so list the main accepted forms in `correct`.
 
 ## Validation (fail before touching PocketBase)
 
