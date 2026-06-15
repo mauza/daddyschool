@@ -22,10 +22,18 @@ Private, self-hosted LMS for teens, at `school.mau.guru`. Full design in
 ## Domain model
 
 `school` → `curriculum` → (`subjects`, `lessons`, `assignments`, `quizzes` → `questions`).
-Students self-register and enroll via a school **join code**; access is scoped by
-`@request.auth.school.curriculum`. `schoolctl` owns *content* (incl. schools + join codes);
-the app owns *people and activity* (`users`, `quiz_attempts`, `submissions`,
-`lesson_progress`) — never reconcile those with `apply`.
+`schoolctl` owns *content* (incl. schools + their codes); the app owns *people and activity*
+(`users`, `quiz_attempts`, `submissions`, `lesson_progress`) — never reconcile those with `apply`.
+
+**Roles** (`users.role`): `student | teacher | admin`.
+- A user self-registers with a code: a school's `join_code` enrolls a **student**, its
+  `teacher_code` enrolls a **teacher** (signup hook sets role/school/active server-side).
+- **teacher**: reads their school's content; sees/grades only their school's students
+  (rules use `student.school = @request.auth.school`).
+- **admin**: manages schools (+ codes) and users (role/school/active/password); `manageRule`
+  lets admins see emails. Bootstrap the first admin via the superuser (`/_/`).
+- `users.active` + `authRule "active = true"` gate login; deactivated users can't sign in.
+  New migrations that add an enforced auth field must **backfill existing users**.
 
 ## PocketBase migrations (learned the hard way)
 

@@ -12,6 +12,16 @@ assignments, and quizzes. Lives at **`school.mau.guru`**.
 > (add `RESEND_API_KEY` to the sealed secret and uncomment the SMTP env). See
 > [`deploy/README.md`](deploy/README.md) and [`docs/plans/`](docs/plans/).
 
+## Roles
+
+- **Student** — self-registers with a school's **student code** (`join_code`); does lessons,
+  assignments, and quizzes.
+- **Teacher** — self-registers with the school's **teacher code** (`teacher_code`); sees a
+  roster of that school's students and grades their submissions.
+- **Admin** — manages schools (and their join/teacher codes) and users (role, school, active
+  status, password reset) from an in-app admin UI. The first admin is created via the
+  PocketBase superuser. Deactivated users cannot sign in.
+
 ## What it is
 
 - **Backend: just PocketBase** (official binary) — auth (self-signup, email verification,
