@@ -49,6 +49,24 @@ export PB_SUPERUSER_EMAIL=... PB_SUPERUSER_PASSWORD=...
 make apply ARGS=--prune
 ```
 
+## Enrollment codes
+
+Each school's student `join_code` and `teacher_code` are **private, generated
+server-side on creation, and stored as hidden fields** — they never appear in
+content YAML and are not returned by the normal API. Read them as an admin in the
+portal's **Schools** screen, or with `schoolctl` (which connects as the superuser):
+
+```bash
+kubectl -n daddyschool port-forward svc/daddyschool-pocketbase 8090:8080 &
+export POCKETBASE_URL=http://127.0.0.1:8090
+export PB_SUPERUSER_EMAIL=... PB_SUPERUSER_PASSWORD=...
+make schoolctl && ./schoolctl/schoolctl codes
+```
+
+`schoolctl apply` never reads or writes these codes, so re-applying content leaves
+them untouched. Codes only gate *new* signups; rotating them does not affect users
+who are already enrolled.
+
 ## Steps that need your credentials (not done here)
 
 - `make image` — needs Docker login to `docker.mau.guru`.
