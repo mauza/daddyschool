@@ -22,6 +22,15 @@ export interface School extends RecordModel {
   name: string;
   description: string;
   curriculum: string;
+  active: boolean;
+  // join_code/teacher_code are hidden server-side; fetch them from the admin-only
+  // /api/school-codes route (see SchoolCodes), never from the schools records API.
+}
+
+// Returned by GET /api/school-codes (admins only).
+export interface SchoolCodes {
+  id: string;
+  name: string;
   join_code: string;
   teacher_code: string;
   active: boolean;

@@ -33,9 +33,10 @@ type School struct {
 	Name        string `yaml:"name"`
 	Description string `yaml:"description"`
 	Curriculum  string `yaml:"curriculum"`
-	JoinCode    string `yaml:"join_code"`
-	TeacherCode string `yaml:"teacher_code,omitempty"`
 	Active      *bool  `yaml:"active"`
+	// Enrollment codes (join_code/teacher_code) are intentionally absent: they are
+	// private, generated server-side on creation, and never authored in YAML.
+	// schoolctl never reads or writes them via apply; use `schoolctl codes` to view.
 }
 
 type Subject struct {
@@ -135,8 +136,8 @@ var questionTypes = map[string]bool{
 }
 
 // Validate checks the whole plan before any API call: unique keys, resolvable
-// relations, unique join codes, question type/answer consistency, and that every
-// referenced attachment file exists under dir.
+// relations, question type/answer consistency, and that every referenced
+// attachment file exists under dir.
 func (c *Content) Validate(dir string) error {
 	var errs []string
 	add := func(format string, a ...interface{}) { errs = append(errs, fmt.Sprintf(format, a...)) }
@@ -164,18 +165,6 @@ func (c *Content) Validate(dir string) error {
 			add("%s %q references unknown %s %q", kind, key, relKind, relKey)
 		}
 	}
-	// Every join/teacher code must be unique across all schools, and a single code
-	// must not serve two roles (the signup hook would resolve it ambiguously).
-	codes := map[string]bool{}
-	useCode := func(kind, schoolKey, code string) {
-		if code == "" {
-			return
-		}
-		if codes[code] {
-			add("code %q is used more than once (%s of school %q)", code, kind, schoolKey)
-		}
-		codes[code] = true
-	}
 	for _, s := range c.Schools {
 		if s.Key == "" {
 			add("a school is missing a key")
@@ -184,11 +173,6 @@ func (c *Content) Validate(dir string) error {
 			add("school %q has no curriculum", s.Key)
 		}
 		need("school", s.Key, "curriculum", s.Curriculum, curr)
-		if s.JoinCode == "" {
-			add("school %q has no join_code", s.Key)
-		}
-		useCode("join_code", s.Key, s.JoinCode)
-		useCode("teacher_code", s.Key, s.TeacherCode)
 	}
 	for _, s := range c.Subjects {
 		need("subject", s.Key, "curriculum", s.Curriculum, curr)

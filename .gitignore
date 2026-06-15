@@ -18,6 +18,9 @@ pocketbase/pb_data/
 *.db-shm
 *.db-wal
 
+# Local PocketBase scratch (downloaded binary + data) used by `make dev-pb`.
+.pbtest/
+
 # --- Built SPA copied into the image ---
 pocketbase/pb_public/
 

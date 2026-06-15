@@ -8,7 +8,7 @@ import (
 func valid() *Content {
 	return &Content{
 		Curricula: []Curriculum{{Key: "c1", Name: "C1"}},
-		Schools:   []School{{Key: "s1", Name: "S1", Curriculum: "c1", JoinCode: "JOIN", TeacherCode: "TEACH"}},
+		Schools:   []School{{Key: "s1", Name: "S1", Curriculum: "c1"}},
 		Subjects:  []Subject{{Key: "sub1", Curriculum: "c1", Name: "Sub"}},
 		Lessons:   []Lesson{{Key: "l1", Curriculum: "c1", Subject: "sub1", Title: "L"}},
 		Quizzes: []Quiz{{Key: "q1", Curriculum: "c1", Lesson: "l1", Title: "Q", Questions: []Question{
@@ -29,8 +29,6 @@ func TestValidateOK(t *testing.T) {
 func TestValidateCatches(t *testing.T) {
 	cases := map[string]func(*Content){
 		"dangling curriculum": func(c *Content) { c.Schools[0].Curriculum = "nope" },
-		"missing join_code":   func(c *Content) { c.Schools[0].JoinCode = "" },
-		"duplicate code":      func(c *Content) { c.Schools[0].TeacherCode = "JOIN" }, // same as its join_code
 		"bad question type":   func(c *Content) { c.Quizzes[0].Questions[0].Type = "essay" },
 		"mc correct not choice": func(c *Content) { c.Quizzes[0].Questions[0].Correct = "zzz" },
 		"true_false not bool": func(c *Content) { c.Quizzes[0].Questions[1].Correct = "true" },

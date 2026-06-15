@@ -33,6 +33,8 @@ func main() {
 		err = cmdExport(os.Args[2:])
 	case "create-admin":
 		err = cmdCreateAdmin(os.Args[2:])
+	case "codes":
+		err = cmdCodes(os.Args[2:])
 	case "-h", "--help", "help":
 		usage()
 		return
@@ -54,6 +56,7 @@ Usage:
   schoolctl apply        [-f content] [--prune] [--dry-run]
   schoolctl diff         [-f content]
   schoolctl export       [-o content]
+  schoolctl codes        (print each school's private enrollment codes)
   schoolctl create-admin --email <e> --password <p> [--name <n>]
 
 Env:

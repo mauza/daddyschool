@@ -78,9 +78,10 @@ func buildGroups(c *Content, dir string) []group {
 
 	sch := group{coll: "schools"}
 	for _, x := range c.Schools {
+		// join_code/teacher_code are deliberately omitted: they are private and
+		// generated server-side, so apply must never set or overwrite them.
 		sch.items = append(sch.items, ditem{key: x.Key, fields: map[string]interface{}{
 			"key": x.Key, "name": x.Name, "description": x.Description,
-			"join_code": x.JoinCode, "teacher_code": x.TeacherCode,
 			"active": boolOrDefault(x.Active, true),
 		}, rels: []rel{{"curriculum", "curricula", x.Curriculum}}})
 	}
