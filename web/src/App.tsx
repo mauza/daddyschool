@@ -1,6 +1,7 @@
-import { NavLink, Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import type { ReactNode } from "react";
 import { useAuth } from "./lib/auth";
+import { Shell, type NavItemDef } from "./components/Shell";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 import Dashboard from "./pages/Dashboard";
@@ -10,6 +11,10 @@ import Assignments from "./pages/Assignments";
 import AssignmentView from "./pages/AssignmentView";
 import QuizPlayer from "./pages/QuizPlayer";
 import Progress from "./pages/Progress";
+import Roster from "./pages/teacher/Roster";
+import StudentDetail from "./pages/teacher/StudentDetail";
+import AdminSchools from "./pages/admin/Schools";
+import AdminUsers from "./pages/admin/Users";
 
 function RequireAuth({ children }: { children: ReactNode }) {
   const { user } = useAuth();
@@ -18,46 +23,66 @@ function RequireAuth({ children }: { children: ReactNode }) {
   return <>{children}</>;
 }
 
-function NavItem({ to, children }: { to: string; children: ReactNode }) {
+const studentNav: NavItemDef[] = [
+  { to: "/", label: "Home", end: true },
+  { to: "/lessons", label: "Lessons" },
+  { to: "/assignments", label: "Assignments" },
+  { to: "/progress", label: "Progress" },
+];
+
+function StudentApp() {
   return (
-    <NavLink
-      to={to}
-      end={to === "/"}
-      className={({ isActive }) =>
-        `rounded-lg px-3 py-2 text-sm font-medium transition ${
-          isActive ? "bg-indigo-50 text-indigo-700" : "text-slate-600 hover:bg-slate-100"
-        }`
-      }
-    >
-      {children}
-    </NavLink>
+    <Shell nav={studentNav}>
+      <Routes>
+        <Route path="/" element={<Dashboard />} />
+        <Route path="/lessons" element={<Lessons />} />
+        <Route path="/lessons/:id" element={<LessonView />} />
+        <Route path="/assignments" element={<Assignments />} />
+        <Route path="/assignments/:id" element={<AssignmentView />} />
+        <Route path="/quizzes/:id" element={<QuizPlayer />} />
+        <Route path="/progress" element={<Progress />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </Shell>
   );
 }
 
-function Shell({ children }: { children: ReactNode }) {
-  const { user, logout } = useAuth();
+const teacherNav: NavItemDef[] = [{ to: "/", label: "Students", end: true }];
+
+function TeacherApp() {
   return (
-    <div className="min-h-full">
-      <header className="sticky top-0 z-10 border-b border-slate-200 bg-white/80 backdrop-blur">
-        <div className="mx-auto flex max-w-4xl items-center gap-1 px-4 py-3">
-          <NavLink to="/" className="mr-3 text-lg font-extrabold tracking-tight text-indigo-600">
-            DaddySchool
-          </NavLink>
-          <NavItem to="/">Home</NavItem>
-          <NavItem to="/lessons">Lessons</NavItem>
-          <NavItem to="/assignments">Assignments</NavItem>
-          <NavItem to="/progress">Progress</NavItem>
-          <div className="ml-auto flex items-center gap-3">
-            <span className="hidden text-sm text-slate-500 sm:inline">{user?.name || user?.email}</span>
-            <button onClick={logout} className="text-sm font-medium text-slate-500 hover:text-slate-800">
-              Sign out
-            </button>
-          </div>
-        </div>
-      </header>
-      <main className="mx-auto max-w-4xl px-4 py-8">{children}</main>
-    </div>
+    <Shell nav={teacherNav}>
+      <Routes>
+        <Route path="/" element={<Roster />} />
+        <Route path="/students/:id" element={<StudentDetail />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </Shell>
   );
+}
+
+const adminNav: NavItemDef[] = [
+  { to: "/", label: "Schools", end: true },
+  { to: "/users", label: "Users" },
+];
+
+function AdminApp() {
+  return (
+    <Shell nav={adminNav}>
+      <Routes>
+        <Route path="/" element={<AdminSchools />} />
+        <Route path="/users" element={<AdminUsers />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </Shell>
+  );
+}
+
+function RoleApp() {
+  const { user } = useAuth();
+  if (user?.role === "admin") return <AdminApp />;
+  if (user?.role === "teacher") return <TeacherApp />;
+  return <StudentApp />;
 }
 
 export default function App() {
@@ -69,18 +94,7 @@ export default function App() {
         path="/*"
         element={
           <RequireAuth>
-            <Shell>
-              <Routes>
-                <Route path="/" element={<Dashboard />} />
-                <Route path="/lessons" element={<Lessons />} />
-                <Route path="/lessons/:id" element={<LessonView />} />
-                <Route path="/assignments" element={<Assignments />} />
-                <Route path="/assignments/:id" element={<AssignmentView />} />
-                <Route path="/quizzes/:id" element={<QuizPlayer />} />
-                <Route path="/progress" element={<Progress />} />
-                <Route path="*" element={<Navigate to="/" replace />} />
-              </Routes>
-            </Shell>
+            <RoleApp />
           </RequireAuth>
         }
       />

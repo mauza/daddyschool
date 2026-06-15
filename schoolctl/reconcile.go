@@ -80,7 +80,8 @@ func buildGroups(c *Content, dir string) []group {
 	for _, x := range c.Schools {
 		sch.items = append(sch.items, ditem{key: x.Key, fields: map[string]interface{}{
 			"key": x.Key, "name": x.Name, "description": x.Description,
-			"join_code": x.JoinCode, "active": boolOrDefault(x.Active, true),
+			"join_code": x.JoinCode, "teacher_code": x.TeacherCode,
+			"active": boolOrDefault(x.Active, true),
 		}, rels: []rel{{"curriculum", "curricula", x.Curriculum}}})
 	}
 	groups = append(groups, sch)

@@ -81,7 +81,7 @@ func cmdExport(args []string) error {
 	for _, r := range schRecs {
 		active := gb(r, "active")
 		c.Schools = append(c.Schools, School{Key: gs(r, "key"), Name: gs(r, "name"), Description: gs(r, "description"),
-			Curriculum: curKey[gs(r, "curriculum")], JoinCode: gs(r, "join_code"), Active: &active})
+			Curriculum: curKey[gs(r, "curriculum")], JoinCode: gs(r, "join_code"), TeacherCode: gs(r, "teacher_code"), Active: &active})
 	}
 	for _, r := range subRecs {
 		c.Subjects = append(c.Subjects, Subject{Key: gs(r, "key"), Curriculum: curKey[gs(r, "curriculum")],

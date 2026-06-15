@@ -1,11 +1,30 @@
 import type { RecordModel } from "pocketbase";
 
+export type Role = "student" | "teacher" | "admin";
+
 export interface UserRecord extends RecordModel {
   email: string;
   name: string;
-  role: "student" | "teacher";
+  role: Role;
   school: string;
+  active: boolean;
   verified: boolean;
+}
+
+export interface Curriculum extends RecordModel {
+  key: string;
+  name: string;
+  description: string;
+}
+
+export interface School extends RecordModel {
+  key: string;
+  name: string;
+  description: string;
+  curriculum: string;
+  join_code: string;
+  teacher_code: string;
+  active: boolean;
 }
 
 export interface Subject extends RecordModel {

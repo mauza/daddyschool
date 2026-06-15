@@ -1,14 +1,13 @@
 /// <reference path="../pb_data/types.d.ts" />
 
-// Self-signup enrollment.
+// Self-signup enrollment by code.
 //
-// Students register themselves (the `users` create rule is open). This hook is the
-// real access gate: it requires a valid school join code, sets the student's
-// `school` from it, and forces role=student — ignoring any client-supplied role or
-// school. No valid code => the signup is rejected.
+// A user registers with a code. If it matches a school's join_code they enroll as
+// a student; if it matches a school's teacher_code they enroll as a teacher. The
+// code is the access gate — no valid code, no account. role/school/active are set
+// server-side; any client-supplied values are ignored.
 //
-// Superuser-authenticated creates (the admin UI, or future teacher provisioning)
-// bypass enrollment so you can create accounts directly.
+// Superuser-authenticated creates (admin UI / provisioning) bypass enrollment.
 onRecordCreateRequest((e) => {
   if (e.hasSuperuserAuth()) {
     e.next();
@@ -19,34 +18,47 @@ onRecordCreateRequest((e) => {
   const raw = info.body ? info.body["join_code"] : "";
   const code = raw ? String(raw).trim() : "";
   if (!code) {
-    throw new BadRequestError("A school join code is required to sign up.");
+    throw new BadRequestError("A join code is required to sign up.");
   }
 
-  let school;
-  try {
-    school = e.app.findFirstRecordByFilter(
-      "schools",
-      "join_code = {:code} && active = true",
-      { code: code }
-    );
-  } catch (err) {
-    school = null;
+  const findSchool = (field) => {
+    try {
+      return e.app.findFirstRecordByFilter(
+        "schools",
+        field + " = {:code} && active = true",
+        { code: code }
+      );
+    } catch (err) {
+      return null;
+    }
+  };
+
+  let role = "student";
+  let school = findSchool("join_code");
+  if (!school) {
+    school = findSchool("teacher_code");
+    role = "teacher";
   }
   if (!school) {
-    throw new BadRequestError("Invalid or inactive school join code.");
+    throw new BadRequestError("Invalid or inactive join code.");
   }
 
-  // Enforce enrollment + role server-side.
   e.record.set("school", school.id);
-  e.record.set("role", "student");
+  e.record.set("role", role);
+  e.record.set("active", true);
 
   e.next();
 }, "users");
 
-// Prevent a student from changing their own role or school via the API.
-// Superusers (admin) may change anything.
+// Guard self-service updates: a non-admin may not change their own role, school,
+// or active flag. Admins (and superusers) may manage other users.
 onRecordUpdateRequest((e) => {
   if (e.hasSuperuserAuth()) {
+    e.next();
+    return;
+  }
+  const auth = e.requestInfo().auth;
+  if (auth && auth.get("role") === "admin") {
     e.next();
     return;
   }
@@ -54,6 +66,7 @@ onRecordUpdateRequest((e) => {
   const stored = e.app.findRecordById("users", e.record.id);
   e.record.set("role", stored.get("role"));
   e.record.set("school", stored.get("school"));
+  e.record.set("active", stored.get("active"));
 
   e.next();
 }, "users");

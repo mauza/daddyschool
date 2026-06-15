@@ -34,6 +34,7 @@ type School struct {
 	Description string `yaml:"description"`
 	Curriculum  string `yaml:"curriculum"`
 	JoinCode    string `yaml:"join_code"`
+	TeacherCode string `yaml:"teacher_code,omitempty"`
 	Active      *bool  `yaml:"active"`
 }
 
@@ -162,7 +163,18 @@ func (c *Content) Validate(dir string) error {
 			add("%s %q references unknown %s %q", kind, key, relKind, relKey)
 		}
 	}
+	// Every join/teacher code must be unique across all schools, and a single code
+	// must not serve two roles (the signup hook would resolve it ambiguously).
 	codes := map[string]bool{}
+	useCode := func(kind, schoolKey, code string) {
+		if code == "" {
+			return
+		}
+		if codes[code] {
+			add("code %q is used more than once (%s of school %q)", code, kind, schoolKey)
+		}
+		codes[code] = true
+	}
 	for _, s := range c.Schools {
 		if s.Key == "" {
 			add("a school is missing a key")
@@ -173,10 +185,9 @@ func (c *Content) Validate(dir string) error {
 		need("school", s.Key, "curriculum", s.Curriculum, curr)
 		if s.JoinCode == "" {
 			add("school %q has no join_code", s.Key)
-		} else if codes[s.JoinCode] {
-			add("duplicate join_code %q (school %q)", s.JoinCode, s.Key)
 		}
-		codes[s.JoinCode] = true
+		useCode("join_code", s.Key, s.JoinCode)
+		useCode("teacher_code", s.Key, s.TeacherCode)
 	}
 	for _, s := range c.Subjects {
 		need("subject", s.Key, "curriculum", s.Curriculum, curr)
