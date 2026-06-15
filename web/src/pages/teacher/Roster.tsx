@@ -1,33 +1,23 @@
-import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { pb } from "../../lib/pb";
+import { useAsync } from "../../lib/useAsync";
 import type { Submission, UserRecord } from "../../lib/types";
-import { Badge, Card, EmptyState, PageHeader, Spinner } from "../../components/ui";
+import { Badge, Card, EmptyState, Loader, PageHeader } from "../../components/ui";
 
 export default function Roster() {
-  const [loading, setLoading] = useState(true);
-  const [students, setStudents] = useState<UserRecord[]>([]);
-  const [ungraded, setUngraded] = useState<Map<string, number>>(new Map());
+  const q = useAsync(async () => {
+    // Access rules already scope to the teacher's school.
+    const [students, subs] = await Promise.all([
+      pb.collection("users").getFullList<UserRecord>({ filter: 'role = "student"', sort: "name" }),
+      pb.collection("submissions").getFullList<Submission>({ filter: 'status = "submitted"' }),
+    ]);
+    const ungraded = new Map<string, number>();
+    for (const s of subs) ungraded.set(s.student, (ungraded.get(s.student) || 0) + 1);
+    return { students, ungraded };
+  });
 
-  useEffect(() => {
-    (async () => {
-      try {
-        // Access rules already scope to the teacher's school.
-        const [kids, subs] = await Promise.all([
-          pb.collection("users").getFullList<UserRecord>({ filter: 'role = "student"', sort: "name" }),
-          pb.collection("submissions").getFullList<Submission>({ filter: 'status = "submitted"' }),
-        ]);
-        setStudents(kids);
-        const counts = new Map<string, number>();
-        for (const s of subs) counts.set(s.student, (counts.get(s.student) || 0) + 1);
-        setUngraded(counts);
-      } finally {
-        setLoading(false);
-      }
-    })();
-  }, []);
-
-  if (loading) return <Spinner />;
+  if (!q.data) return <Loader loading={q.loading} error={q.error} onRetry={q.reload} />;
+  const { students, ungraded } = q.data;
 
   return (
     <div>

@@ -1,34 +1,32 @@
-import { useEffect, useState } from "react";
+import type { ReactNode } from "react";
 import { pb } from "../lib/pb";
+import { useAsync } from "../lib/useAsync";
 import type { LessonProgress, QuizAttempt, Submission } from "../lib/types";
-import { Badge, Card, EmptyState, PageHeader, Spinner } from "../components/ui";
+import { Badge, Card, EmptyState, Loader, PageHeader } from "../components/ui";
 import { fmtDate } from "./Dashboard";
 
 export default function Progress() {
-  const [loading, setLoading] = useState(true);
-  const [lessons, setLessons] = useState<LessonProgress[]>([]);
-  const [attempts, setAttempts] = useState<QuizAttempt[]>([]);
-  const [submissions, setSubmissions] = useState<Submission[]>([]);
+  const q = useAsync(async () => {
+    const [lp, at, su] = await Promise.all([
+      pb.collection("lesson_progress").getFullList<LessonProgress>({ sort: "-completed_at", expand: "lesson" }),
+      pb.collection("quiz_attempts").getFullList<QuizAttempt>({ sort: "-created", expand: "quiz" }),
+      pb.collection("submissions").getFullList<Submission>({ sort: "-created", expand: "assignment" }),
+    ]);
+    // Keep only the best attempt per quiz (highest score; a pass wins ties).
+    const best = new Map<string, QuizAttempt>();
+    for (const a of at) {
+      const cur = best.get(a.quiz);
+      if (!cur || a.score > cur.score || (a.score === cur.score && a.passed && !cur.passed)) best.set(a.quiz, a);
+    }
+    return {
+      lessons: lp.filter((p) => p.status === "completed"),
+      attempts: [...best.values()],
+      submissions: su,
+    };
+  });
 
-  useEffect(() => {
-    (async () => {
-      try {
-        const [lp, at, su] = await Promise.all([
-          pb.collection("lesson_progress").getFullList<LessonProgress>({ sort: "-completed_at", expand: "lesson" }),
-          pb.collection("quiz_attempts").getFullList<QuizAttempt>({ sort: "-created", expand: "quiz" }),
-          pb.collection("submissions").getFullList<Submission>({ sort: "-created", expand: "assignment" }),
-        ]);
-        setLessons(lp.filter((p) => p.status === "completed"));
-        setAttempts(at);
-        setSubmissions(su);
-      } finally {
-        setLoading(false);
-      }
-    })();
-  }, []);
-
-  if (loading) return <Spinner />;
-
+  if (!q.data) return <Loader loading={q.loading} error={q.error} onRetry={q.reload} />;
+  const { lessons, attempts, submissions } = q.data;
   const title = (rec: { expand?: Record<string, { title?: string }> }, key: string) => rec.expand?.[key]?.title || key;
 
   return (
@@ -44,7 +42,7 @@ export default function Progress() {
         ))}
       </Group>
 
-      <Group title="Quiz results">
+      <Group title="Best quiz scores">
         {attempts.length === 0 ? <EmptyState>No quizzes taken yet.</EmptyState> : attempts.map((a) => (
           <Card key={a.id} className="flex items-center justify-between">
             <span className="font-medium text-slate-800">{title(a, "quiz")}</span>
@@ -65,7 +63,7 @@ export default function Progress() {
   );
 }
 
-function Group({ title, children }: { title: string; children: React.ReactNode }) {
+function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="mb-8">
       <h2 className="mb-3 text-lg font-semibold text-slate-900">{title}</h2>

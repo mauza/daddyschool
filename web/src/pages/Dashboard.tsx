@@ -1,41 +1,26 @@
-import { useEffect, useState } from "react";
+import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { pb } from "../lib/pb";
 import { useAuth } from "../lib/auth";
+import { useAsync } from "../lib/useAsync";
 import type { Assignment, Lesson, LessonProgress, QuizAttempt, Submission } from "../lib/types";
-import { Badge, Card, EmptyState, PageHeader, Spinner } from "../components/ui";
+import { Badge, Card, EmptyState, Loader, PageHeader } from "../components/ui";
 
 export default function Dashboard() {
   const { user } = useAuth();
-  const [loading, setLoading] = useState(true);
-  const [lessons, setLessons] = useState<Lesson[]>([]);
-  const [progress, setProgress] = useState<LessonProgress[]>([]);
-  const [assignments, setAssignments] = useState<Assignment[]>([]);
-  const [submittedIds, setSubmittedIds] = useState<Set<string>>(new Set());
-  const [attempts, setAttempts] = useState<QuizAttempt[]>([]);
+  const q = useAsync(async () => {
+    const [lessons, progress, assignments, subs, at] = await Promise.all([
+      pb.collection("lessons").getFullList<Lesson>({ sort: "sort,title" }),
+      pb.collection("lesson_progress").getFullList<LessonProgress>(),
+      pb.collection("assignments").getFullList<Assignment>({ sort: "sort,title" }),
+      pb.collection("submissions").getFullList<Submission>(),
+      pb.collection("quiz_attempts").getList<QuizAttempt>(1, 3, { sort: "-created", expand: "quiz" }),
+    ]);
+    return { lessons, progress, assignments, submittedIds: new Set(subs.map((s) => s.assignment)), attempts: at.items };
+  });
 
-  useEffect(() => {
-    (async () => {
-      try {
-        const [ls, pr, asg, subs, at] = await Promise.all([
-          pb.collection("lessons").getFullList<Lesson>({ sort: "sort,title" }),
-          pb.collection("lesson_progress").getFullList<LessonProgress>(),
-          pb.collection("assignments").getFullList<Assignment>({ sort: "sort,title" }),
-          pb.collection("submissions").getFullList<Submission>(),
-          pb.collection("quiz_attempts").getList<QuizAttempt>(1, 3, { sort: "-created", expand: "quiz" }),
-        ]);
-        setLessons(ls);
-        setProgress(pr);
-        setAssignments(asg);
-        setSubmittedIds(new Set(subs.map((s) => s.assignment)));
-        setAttempts(at.items);
-      } finally {
-        setLoading(false);
-      }
-    })();
-  }, []);
-
-  if (loading) return <Spinner />;
+  if (!q.data) return <Loader loading={q.loading} error={q.error} onRetry={q.reload} />;
+  const { lessons, progress, assignments, submittedIds, attempts } = q.data;
 
   const completed = new Set(progress.filter((p) => p.status === "completed").map((p) => p.lesson));
   const keepGoing = lessons.filter((l) => !completed.has(l.id)).slice(0, 4);
@@ -105,7 +90,7 @@ export default function Dashboard() {
   );
 }
 
-function Section({ title, link, children }: { title: string; link?: { to: string; label: string }; children: React.ReactNode }) {
+function Section({ title, link, children }: { title: string; link?: { to: string; label: string }; children: ReactNode }) {
   return (
     <section className="mb-8">
       <div className="mb-3 flex items-center justify-between">

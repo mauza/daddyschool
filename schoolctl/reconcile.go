@@ -178,10 +178,10 @@ var nonAlnum = regexp.MustCompile(`[^a-z0-9]+`)
 
 func sanitizeName(path string) string {
 	name := filepath.Base(path)
-	ext := strings.ToLower(filepath.Ext(name))
+	ext := filepath.Ext(name) // keep original case to trim correctly
 	base := strings.ToLower(strings.TrimSuffix(name, ext))
 	base = strings.Trim(nonAlnum.ReplaceAllString(base, "_"), "_")
-	return base + ext
+	return base + strings.ToLower(ext)
 }
 
 func strippedNames(existing interface{}) []string {

@@ -1,36 +1,23 @@
-import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { pb } from "../lib/pb";
+import { useAsync } from "../lib/useAsync";
 import type { Lesson, LessonProgress, Subject } from "../lib/types";
-import { Badge, Card, EmptyState, PageHeader, Spinner } from "../components/ui";
+import { Badge, Card, EmptyState, Loader, PageHeader } from "../components/ui";
 
 export default function Lessons() {
-  const [loading, setLoading] = useState(true);
-  const [lessons, setLessons] = useState<Lesson[]>([]);
-  const [subjects, setSubjects] = useState<Subject[]>([]);
-  const [completed, setCompleted] = useState<Set<string>>(new Set());
+  const q = useAsync(async () => {
+    const [lessons, subjects, pr] = await Promise.all([
+      pb.collection("lessons").getFullList<Lesson>({ sort: "sort,title" }),
+      pb.collection("subjects").getFullList<Subject>({ sort: "sort,name" }),
+      pb.collection("lesson_progress").getFullList<LessonProgress>(),
+    ]);
+    return { lessons, subjects, completed: new Set(pr.filter((p) => p.status === "completed").map((p) => p.lesson)) };
+  });
 
-  useEffect(() => {
-    (async () => {
-      try {
-        const [ls, subs, pr] = await Promise.all([
-          pb.collection("lessons").getFullList<Lesson>({ sort: "sort,title" }),
-          pb.collection("subjects").getFullList<Subject>({ sort: "sort,name" }),
-          pb.collection("lesson_progress").getFullList<LessonProgress>(),
-        ]);
-        setLessons(ls);
-        setSubjects(subs);
-        setCompleted(new Set(pr.filter((p) => p.status === "completed").map((p) => p.lesson)));
-      } finally {
-        setLoading(false);
-      }
-    })();
-  }, []);
-
-  if (loading) return <Spinner />;
+  if (!q.data) return <Loader loading={q.loading} error={q.error} onRetry={q.reload} />;
+  const { lessons, subjects, completed } = q.data;
   if (lessons.length === 0) return (<><PageHeader title="Lessons" /><EmptyState>No lessons yet.</EmptyState></>);
 
-  // Group lessons by subject; ungrouped lessons go under "Other".
   const bySubject = new Map<string, Lesson[]>();
   for (const l of lessons) {
     const k = l.subject || "";

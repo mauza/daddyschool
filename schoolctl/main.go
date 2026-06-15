@@ -31,6 +31,8 @@ func main() {
 		err = cmdDiff(os.Args[2:])
 	case "export":
 		err = cmdExport(os.Args[2:])
+	case "create-admin":
+		err = cmdCreateAdmin(os.Args[2:])
 	case "-h", "--help", "help":
 		usage()
 		return
@@ -49,9 +51,10 @@ func usage() {
 	fmt.Fprint(os.Stderr, `schoolctl — declarative content for DaddySchool's PocketBase
 
 Usage:
-  schoolctl apply  [-f content] [--prune] [--dry-run]
-  schoolctl diff   [-f content]
-  schoolctl export [-o content]
+  schoolctl apply        [-f content] [--prune] [--dry-run]
+  schoolctl diff         [-f content]
+  schoolctl export       [-o content]
+  schoolctl create-admin --email <e> --password <p> [--name <n>]
 
 Env:
   POCKETBASE_URL (default http://127.0.0.1:8090), PB_SUPERUSER_EMAIL, PB_SUPERUSER_PASSWORD

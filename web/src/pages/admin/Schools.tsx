@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { pb } from "../../lib/pb";
 import type { Curriculum, School } from "../../lib/types";
-import { Badge, Button, Card, ErrorText, PageHeader, Spinner } from "../../components/ui";
+import { Badge, Button, Card, ErrorState, ErrorText, PageHeader, Spinner } from "../../components/ui";
 
 type Draft = {
   id?: string;
@@ -24,6 +24,8 @@ const empty = (curriculum = ""): Draft => ({
 
 export default function Schools() {
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [nonce, setNonce] = useState(0);
   const [schools, setSchools] = useState<School[]>([]);
   const [curricula, setCurricula] = useState<Curriculum[]>([]);
   const [editing, setEditing] = useState<Draft | null>(null);
@@ -38,12 +40,17 @@ export default function Schools() {
   };
 
   useEffect(() => {
-    load().finally(() => setLoading(false));
-  }, []);
+    setLoading(true);
+    setError("");
+    load()
+      .catch((e) => setError((e as { message?: string })?.message || "Couldn't load schools."))
+      .finally(() => setLoading(false));
+  }, [nonce]);
 
   const currName = (id: string) => curricula.find((c) => c.id === id)?.name || "—";
 
   if (loading) return <Spinner />;
+  if (error) return <ErrorState message={error} onRetry={() => setNonce((n) => n + 1)} />;
 
   return (
     <div>

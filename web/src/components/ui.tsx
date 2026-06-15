@@ -64,3 +64,33 @@ export function EmptyState({ children }: { children: ReactNode }) {
     <Card className="text-center text-slate-500">{children}</Card>
   );
 }
+
+export function ErrorState({ message, onRetry }: { message: string; onRetry?: () => void }) {
+  return (
+    <Card className="text-center">
+      <p className="text-slate-700">{message}</p>
+      {onRetry && (
+        <div className="mt-4">
+          <Button variant="ghost" onClick={onRetry}>Try again</Button>
+        </div>
+      )}
+    </Card>
+  );
+}
+
+// Renders spinner while loading, an error card on failure, otherwise the children.
+export function Loader({
+  loading,
+  error,
+  onRetry,
+  children,
+}: {
+  loading: boolean;
+  error?: string;
+  onRetry?: () => void;
+  children?: ReactNode;
+}) {
+  if (loading) return <Spinner />;
+  if (error) return <ErrorState message={error} onRetry={onRetry} />;
+  return <>{children}</>;
+}

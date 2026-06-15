@@ -1,42 +1,54 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { pb, fileURL } from "../../lib/pb";
+import { pb, fileURL, getFileToken } from "../../lib/pb";
 import type { LessonProgress, QuizAttempt, Submission, UserRecord } from "../../lib/types";
-import { Badge, Button, Card, Spinner } from "../../components/ui";
+import { Badge, Button, Card, ErrorState, Spinner } from "../../components/ui";
 import { fmtDate } from "../Dashboard";
 
 export default function StudentDetail() {
   const { id = "" } = useParams();
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [nonce, setNonce] = useState(0);
   const [student, setStudent] = useState<UserRecord | null>(null);
   const [subs, setSubs] = useState<Submission[]>([]);
   const [progress, setProgress] = useState<LessonProgress[]>([]);
   const [attempts, setAttempts] = useState<QuizAttempt[]>([]);
+  const [fileToken, setFileToken] = useState("");
 
   useEffect(() => {
+    let alive = true;
     (async () => {
       setLoading(true);
+      setError("");
       try {
         const f = `student = "${id}"`;
-        const [u, s, p, a] = await Promise.all([
+        const [u, s, p, a, tok] = await Promise.all([
           pb.collection("users").getOne<UserRecord>(id),
           pb.collection("submissions").getFullList<Submission>({ filter: f, sort: "-created", expand: "assignment" }),
           pb.collection("lesson_progress").getFullList<LessonProgress>({ filter: f, expand: "lesson" }),
           pb.collection("quiz_attempts").getFullList<QuizAttempt>({ filter: f, sort: "-created", expand: "quiz" }),
+          getFileToken().catch(() => ""),
         ]);
+        if (!alive) return;
         setStudent(u);
         setSubs(s);
         setProgress(p);
         setAttempts(a);
+        setFileToken(tok);
+      } catch (e) {
+        if (alive) setError((e as { message?: string })?.message || "Couldn't load this student.");
       } finally {
-        setLoading(false);
+        if (alive) setLoading(false);
       }
     })();
-  }, [id]);
+    return () => { alive = false; };
+  }, [id, nonce]);
 
   const onGraded = (saved: Submission) => setSubs((cur) => cur.map((s) => (s.id === saved.id ? saved : s)));
 
   if (loading) return <Spinner />;
+  if (error) return <ErrorState message={error} onRetry={() => setNonce((n) => n + 1)} />;
   if (!student) return <Card>Student not found.</Card>;
 
   const completed = progress.filter((p) => p.status === "completed").length;
@@ -58,7 +70,7 @@ export default function StudentDetail() {
       ) : (
         <div className="space-y-3">
           {subs.map((s) => (
-            <SubmissionCard key={s.id} sub={s} title={title(s, "assignment")} onGraded={onGraded} />
+            <SubmissionCard key={s.id} sub={s} title={title(s, "assignment")} token={fileToken} onGraded={onGraded} />
           ))}
         </div>
       )}
@@ -83,7 +95,7 @@ export default function StudentDetail() {
   );
 }
 
-function SubmissionCard({ sub, title, onGraded }: { sub: Submission; title: string; onGraded: (s: Submission) => void }) {
+function SubmissionCard({ sub, title, token, onGraded }: { sub: Submission; title: string; token: string; onGraded: (s: Submission) => void }) {
   const [grade, setGrade] = useState(sub.grade || "");
   const [feedback, setFeedback] = useState(sub.feedback || "");
   const [busy, setBusy] = useState(false);
@@ -113,7 +125,7 @@ function SubmissionCard({ sub, title, onGraded }: { sub: Submission; title: stri
       {sub.attachments?.length > 0 && (
         <ul className="mt-2 space-y-1 text-sm">
           {sub.attachments.map((f) => (
-            <li key={f}><a className="text-indigo-600 underline" href={fileURL(sub, f)} target="_blank" rel="noreferrer">{f}</a></li>
+            <li key={f}><a className="text-indigo-600 underline" href={fileURL(sub, f, token)} target="_blank" rel="noreferrer">{f}</a></li>
           ))}
         </ul>
       )}

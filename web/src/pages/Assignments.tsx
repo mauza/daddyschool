@@ -1,33 +1,23 @@
-import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { pb } from "../lib/pb";
+import { useAsync } from "../lib/useAsync";
 import type { Assignment, Submission } from "../lib/types";
-import { Badge, Card, EmptyState, PageHeader, Spinner } from "../components/ui";
+import { Badge, Card, EmptyState, Loader, PageHeader } from "../components/ui";
 import { fmtDate } from "./Dashboard";
 
 type WithLesson = Assignment & { expand?: { lesson?: { id: string; title: string; sort: number } } };
 
 export default function Assignments() {
-  const [loading, setLoading] = useState(true);
-  const [assignments, setAssignments] = useState<WithLesson[]>([]);
-  const [byAssignment, setByAssignment] = useState<Map<string, Submission>>(new Map());
+  const q = useAsync(async () => {
+    const [assignments, subs] = await Promise.all([
+      pb.collection("assignments").getFullList<WithLesson>({ sort: "sort,title", expand: "lesson" }),
+      pb.collection("submissions").getFullList<Submission>(),
+    ]);
+    return { assignments, byAssignment: new Map(subs.map((s) => [s.assignment, s])) };
+  });
 
-  useEffect(() => {
-    (async () => {
-      try {
-        const [asg, subs] = await Promise.all([
-          pb.collection("assignments").getFullList<WithLesson>({ sort: "sort,title", expand: "lesson" }),
-          pb.collection("submissions").getFullList<Submission>(),
-        ]);
-        setAssignments(asg);
-        setByAssignment(new Map(subs.map((s) => [s.assignment, s])));
-      } finally {
-        setLoading(false);
-      }
-    })();
-  }, []);
-
-  if (loading) return <Spinner />;
+  if (!q.data) return <Loader loading={q.loading} error={q.error} onRetry={q.reload} />;
+  const { assignments, byAssignment } = q.data;
   if (assignments.length === 0) return (<><PageHeader title="Assignments" /><EmptyState>No assignments yet.</EmptyState></>);
 
   // Group by week (the linked lesson), preserving sort order.

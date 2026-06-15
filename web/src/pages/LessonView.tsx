@@ -5,34 +5,42 @@ import remarkGfm from "remark-gfm";
 import { pb, fileURL } from "../lib/pb";
 import { useAuth } from "../lib/auth";
 import type { Lesson, LessonProgress, Quiz } from "../lib/types";
-import { Badge, Button, Card, Spinner } from "../components/ui";
+import { Badge, Button, Card, ErrorState, Spinner } from "../components/ui";
 
 export default function LessonView() {
   const { id = "" } = useParams();
   const { user } = useAuth();
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [nonce, setNonce] = useState(0);
   const [lesson, setLesson] = useState<Lesson | null>(null);
   const [quiz, setQuiz] = useState<Quiz | null>(null);
   const [progress, setProgress] = useState<LessonProgress | null>(null);
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
+    let alive = true;
     (async () => {
       setLoading(true);
+      setError("");
       try {
         const l = await pb.collection("lessons").getOne<Lesson>(id);
-        setLesson(l);
         const [q, p] = await Promise.all([
           pb.collection("quizzes").getFirstListItem<Quiz>(`lesson="${id}"`).catch(() => null),
           pb.collection("lesson_progress").getFirstListItem<LessonProgress>(`lesson="${id}"`).catch(() => null),
         ]);
+        if (!alive) return;
+        setLesson(l);
         setQuiz(q);
         setProgress(p);
+      } catch (e) {
+        if (alive) setError((e as { message?: string })?.message || "Couldn't load this lesson.");
       } finally {
-        setLoading(false);
+        if (alive) setLoading(false);
       }
     })();
-  }, [id]);
+    return () => { alive = false; };
+  }, [id, nonce]);
 
   const markDone = async () => {
     if (!user) return;
@@ -49,6 +57,7 @@ export default function LessonView() {
   };
 
   if (loading) return <Spinner />;
+  if (error) return <ErrorState message={error} onRetry={() => setNonce((n) => n + 1)} />;
   if (!lesson) return <Card>Lesson not found.</Card>;
 
   const done = progress?.status === "completed";

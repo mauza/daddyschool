@@ -2,37 +2,48 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { pb, fileURL } from "../lib/pb";
+import { pb, fileURL, getFileToken } from "../lib/pb";
 import { useAuth } from "../lib/auth";
 import type { Assignment, Submission } from "../lib/types";
-import { Badge, Button, Card, ErrorText, Spinner } from "../components/ui";
+import { Badge, Button, Card, ErrorState, ErrorText, Spinner } from "../components/ui";
 import { fmtDate } from "./Dashboard";
 
 export default function AssignmentView() {
   const { id = "" } = useParams();
   const { user } = useAuth();
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [nonce, setNonce] = useState(0);
   const [assignment, setAssignment] = useState<Assignment | null>(null);
   const [submission, setSubmission] = useState<Submission | null>(null);
+  const [fileToken, setFileToken] = useState("");
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
   const fileRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
+    let alive = true;
     (async () => {
       setLoading(true);
+      setError("");
       try {
         const a = await pb.collection("assignments").getOne<Assignment>(id);
-        setAssignment(a);
         const sub = await pb.collection("submissions").getFirstListItem<Submission>(`assignment="${id}"`).catch(() => null);
+        const token = await getFileToken().catch(() => "");
+        if (!alive) return;
+        setAssignment(a);
         setSubmission(sub);
+        setFileToken(token);
         if (sub) setText(sub.content || "");
+      } catch (e) {
+        if (alive) setError((e as { message?: string })?.message || "Couldn't load this assignment.");
       } finally {
-        setLoading(false);
+        if (alive) setLoading(false);
       }
     })();
-  }, [id]);
+    return () => { alive = false; };
+  }, [id, nonce]);
 
   const submit = async () => {
     if (!user) return;
@@ -60,6 +71,7 @@ export default function AssignmentView() {
   };
 
   if (loading) return <Spinner />;
+  if (error) return <ErrorState message={error} onRetry={() => setNonce((n) => n + 1)} />;
   if (!assignment) return <Card>Assignment not found.</Card>;
 
   const graded = submission?.status === "graded";
@@ -86,27 +98,45 @@ export default function AssignmentView() {
       )}
 
       <Card className="mt-5">
-        <h2 className="mb-3 text-lg font-semibold text-slate-900">{submission ? "Your submission" : "Submit your work"}</h2>
-        <textarea
-          value={text}
-          onChange={(e) => setText(e.target.value)}
-          rows={6}
-          placeholder="Type your answer, or describe the file you're uploading…"
-          className="w-full rounded-xl border border-slate-300 p-3 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
-        />
-        {submission?.attachments?.length ? (
-          <ul className="mt-2 space-y-1 text-sm">
-            {submission.attachments.map((f) => (
-              <li key={f}><a className="text-indigo-600 underline" href={fileURL(submission, f)} target="_blank" rel="noreferrer">{f}</a></li>
-            ))}
-          </ul>
-        ) : null}
-        <input ref={fileRef} type="file" multiple className="mt-3 block w-full text-sm text-slate-600 file:mr-3 file:rounded-lg file:border-0 file:bg-slate-100 file:px-3 file:py-2 file:font-medium hover:file:bg-slate-200" />
-        <div className="mt-4 flex items-center gap-3">
-          <Button onClick={submit} disabled={busy}>{busy ? "Submitting…" : submission ? "Update submission" : "Submit"}</Button>
-          <ErrorText>{err}</ErrorText>
-        </div>
+        <h2 className="mb-3 text-lg font-semibold text-slate-900">
+          {graded ? "Your submission" : submission ? "Edit your submission" : "Submit your work"}
+        </h2>
+
+        {graded ? (
+          <>
+            {submission?.content && <p className="whitespace-pre-wrap text-slate-700">{submission.content}</p>}
+            <SubmissionFiles submission={submission!} token={fileToken} />
+            <p className="mt-3 text-sm text-slate-500">This assignment has been graded and can no longer be edited.</p>
+          </>
+        ) : (
+          <>
+            <textarea
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+              rows={6}
+              placeholder="Type your answer, or describe the file you're uploading…"
+              className="w-full rounded-xl border border-slate-300 p-3 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+            />
+            {submission && <SubmissionFiles submission={submission} token={fileToken} />}
+            <input ref={fileRef} type="file" multiple className="mt-3 block w-full text-sm text-slate-600 file:mr-3 file:rounded-lg file:border-0 file:bg-slate-100 file:px-3 file:py-2 file:font-medium hover:file:bg-slate-200" />
+            <div className="mt-4 flex items-center gap-3">
+              <Button onClick={submit} disabled={busy}>{busy ? "Submitting…" : submission ? "Update submission" : "Submit"}</Button>
+              <ErrorText>{err}</ErrorText>
+            </div>
+          </>
+        )}
       </Card>
     </article>
+  );
+}
+
+function SubmissionFiles({ submission, token }: { submission: Submission; token: string }) {
+  if (!submission.attachments?.length) return null;
+  return (
+    <ul className="mt-2 space-y-1 text-sm">
+      {submission.attachments.map((f) => (
+        <li key={f}><a className="text-indigo-600 underline" href={fileURL(submission, f, token)} target="_blank" rel="noreferrer">{f}</a></li>
+      ))}
+    </ul>
   );
 }

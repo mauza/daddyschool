@@ -3,7 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { pb } from "../lib/pb";
 import { useAuth } from "../lib/auth";
 import type { Question, Quiz, QuizAttempt } from "../lib/types";
-import { Badge, Button, Card, ErrorText, Spinner } from "../components/ui";
+import { Badge, Button, Card, ErrorState, ErrorText, Spinner } from "../components/ui";
 
 type Answer = string | string[] | boolean | undefined;
 
@@ -20,29 +20,44 @@ export default function QuizPlayer() {
   const { id = "" } = useParams();
   const { user } = useAuth();
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [nonce, setNonce] = useState(0);
   const [quiz, setQuiz] = useState<Quiz | null>(null);
   const [questions, setQuestions] = useState<Question[]>([]);
   const [answers, setAnswers] = useState<Record<string, Answer>>({});
-  const [startedAt] = useState(() => new Date().toISOString());
+  const [startedAt, setStartedAt] = useState(() => new Date().toISOString());
   const [result, setResult] = useState<QuizAttempt | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
 
   useEffect(() => {
+    let alive = true;
     (async () => {
       setLoading(true);
+      setError("");
       try {
         const q = await pb.collection("quizzes").getOne<Quiz>(id);
-        setQuiz(q);
         const pool = await pb.collection("questions").getFullList<Question>({ filter: `quiz="${id}"`, sort: "sort" });
+        if (!alive) return;
+        setQuiz(q);
         // Show a random subset of the pool each attempt, so retries differ.
         const n = q.questions_per_attempt;
         setQuestions(n > 0 && n < pool.length ? shuffle(pool).slice(0, n) : pool);
+      } catch (e) {
+        if (alive) setError((e as { message?: string })?.message || "Couldn't load this quiz.");
       } finally {
-        setLoading(false);
+        if (alive) setLoading(false);
       }
     })();
-  }, [id]);
+    return () => { alive = false; };
+  }, [id, nonce]);
+
+  const restart = () => {
+    setResult(null);
+    setAnswers({});
+    setStartedAt(new Date().toISOString());
+    setNonce((n) => n + 1);
+  };
 
   const setAnswer = (key: string, value: Answer) => setAnswers((a) => ({ ...a, [key]: value }));
 
@@ -78,9 +93,10 @@ export default function QuizPlayer() {
   };
 
   if (loading) return <Spinner />;
+  if (error) return <ErrorState message={error} onRetry={() => setNonce((n) => n + 1)} />;
   if (!quiz) return <Card>Quiz not found.</Card>;
 
-  if (result) return <Results quiz={quiz} questions={questions} attempt={result} />;
+  if (result) return <Results quiz={quiz} questions={questions} attempt={result} onRetry={restart} />;
 
   return (
     <div>
@@ -166,7 +182,7 @@ function Option({ selected, onClick, children }: { selected: boolean; onClick: (
   );
 }
 
-function Results({ quiz, questions, attempt }: { quiz: Quiz; questions: Question[]; attempt: QuizAttempt }) {
+function Results({ quiz, questions, attempt, onRetry }: { quiz: Quiz; questions: Question[]; attempt: QuizAttempt; onRetry: () => void }) {
   const results = attempt.answers?.results || {};
   return (
     <div>
@@ -200,7 +216,7 @@ function Results({ quiz, questions, attempt }: { quiz: Quiz; questions: Question
 
       <div className="mt-6 flex gap-3">
         <Link to={quiz.lesson ? `/lessons/${quiz.lesson}` : "/lessons"}><Button variant="ghost">Back to lesson</Button></Link>
-        <Link to={`/quizzes/${quiz.id}`} reloadDocument><Button>Try again</Button></Link>
+        <Button onClick={onRetry}>Try again</Button>
       </div>
     </div>
   );

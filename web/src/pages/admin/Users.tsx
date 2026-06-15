@@ -2,11 +2,13 @@ import { useEffect, useState } from "react";
 import { pb } from "../../lib/pb";
 import type { Role, School, UserRecord } from "../../lib/types";
 import { useAuth } from "../../lib/auth";
-import { Badge, Button, Card, ErrorText, PageHeader, Spinner } from "../../components/ui";
+import { Badge, Button, Card, ErrorState, ErrorText, PageHeader, Spinner } from "../../components/ui";
 
 export default function Users() {
   const { user: me } = useAuth();
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [nonce, setNonce] = useState(0);
   const [users, setUsers] = useState<UserRecord[]>([]);
   const [schools, setSchools] = useState<School[]>([]);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -20,12 +22,17 @@ export default function Users() {
     setSchools(s);
   };
   useEffect(() => {
-    load().finally(() => setLoading(false));
-  }, []);
+    setLoading(true);
+    setError("");
+    load()
+      .catch((e) => setError((e as { message?: string })?.message || "Couldn't load users."))
+      .finally(() => setLoading(false));
+  }, [nonce]);
 
   const schoolName = (id: string) => schools.find((s) => s.id === id)?.name || "—";
 
   if (loading) return <Spinner />;
+  if (error) return <ErrorState message={error} onRetry={() => setNonce((n) => n + 1)} />;
 
   return (
     <div>
@@ -37,6 +44,7 @@ export default function Users() {
               key={u.id}
               user={u}
               schools={schools}
+              isSelf={me?.id === u.id}
               onCancel={() => setEditingId(null)}
               onDone={async () => {
                 setEditingId(null);
@@ -69,11 +77,13 @@ export default function Users() {
 function UserEditor({
   user,
   schools,
+  isSelf,
   onCancel,
   onDone,
 }: {
   user: UserRecord;
   schools: School[];
+  isSelf: boolean;
   onCancel: () => void;
   onDone: () => void;
 }) {
@@ -119,8 +129,8 @@ function UserEditor({
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block">
           <span className="mb-1 block text-sm font-medium text-slate-700">Role</span>
-          <select value={role} onChange={(e) => setRole(e.target.value as Role)}
-            className="w-full rounded-xl border border-slate-300 px-3 py-2.5 outline-none focus:border-indigo-500">
+          <select value={role} disabled={isSelf} onChange={(e) => setRole(e.target.value as Role)}
+            className="w-full rounded-xl border border-slate-300 px-3 py-2.5 outline-none focus:border-indigo-500 disabled:bg-slate-100 disabled:text-slate-400">
             <option value="student">student</option>
             <option value="teacher">teacher</option>
             <option value="admin">admin</option>
@@ -141,16 +151,19 @@ function UserEditor({
         </label>
       </div>
       <label className="mt-4 flex items-center gap-2 text-sm text-slate-700">
-        <input type="checkbox" checked={active} onChange={(e) => setActive(e.target.checked)} />
+        <input type="checkbox" checked={active} disabled={isSelf} onChange={(e) => setActive(e.target.checked)} />
         Active (can sign in)
       </label>
+      {isSelf && <p className="mt-2 text-xs text-slate-500">You can't change your own role or deactivate yourself.</p>}
       <ErrorText>{err}</ErrorText>
       <div className="mt-4 flex items-center justify-between">
         <div className="flex gap-3">
           <Button onClick={save} disabled={busy}>{busy ? "Saving…" : "Save"}</Button>
           <Button variant="ghost" onClick={onCancel}>Cancel</Button>
         </div>
-        <button onClick={remove} disabled={busy} className="text-sm font-medium text-red-600 hover:text-red-500">Delete user</button>
+        {!isSelf && (
+          <button onClick={remove} disabled={busy} className="text-sm font-medium text-red-600 hover:text-red-500">Delete user</button>
+        )}
       </div>
     </Card>
   );
