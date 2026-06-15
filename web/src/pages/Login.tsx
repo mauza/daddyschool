@@ -28,7 +28,7 @@ export default function Login() {
   };
 
   return (
-    <AuthShell title="Welcome back" footer={<>New here? <Link className="font-semibold text-indigo-600" to="/signup">Create an account</Link></>}>
+    <AuthShell title="Welcome back" footer={<>New here? <Link className="font-semibold text-ink-600" to="/signup">Create an account</Link></>}>
       <form onSubmit={submit} className="space-y-4">
         <Field label="Email" type="email" value={email} onChange={setEmail} autoComplete="email" />
         <Field label="Password" type="password" value={password} onChange={setPassword} autoComplete="current-password" />
@@ -44,10 +44,11 @@ export function AuthShell({ title, children, footer }: { title: string; children
     <div className="flex min-h-full items-center justify-center px-4 py-12">
       <div className="w-full max-w-sm">
         <div className="mb-8 text-center">
-          <div className="text-2xl font-extrabold tracking-tight text-indigo-600">DaddySchool</div>
-          <h1 className="mt-4 text-xl font-semibold text-slate-900">{title}</h1>
+          <div className="font-serif text-3xl font-semibold tracking-tight text-ink-900">DaddySchool</div>
+          <div className="mx-auto mt-2 h-px w-12 bg-ink-300" />
+          <h1 className="mt-4 font-serif text-xl font-medium text-slate-800">{title}</h1>
         </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">{children}</div>
+        <div className="rounded-lg border border-slate-200/80 bg-white p-6 shadow-sm">{children}</div>
         <p className="mt-6 text-center text-sm text-slate-500">{footer}</p>
       </div>
     </div>
@@ -79,7 +80,7 @@ export function Field({
         autoComplete={autoComplete}
         placeholder={placeholder}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-slate-900 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+        className="w-full rounded-md border border-slate-300 px-3 py-2.5 text-slate-900 outline-none transition focus:border-ink-500 focus:ring-2 focus:ring-ink-200"
       />
     </label>
   );

@@ -33,7 +33,7 @@ export default function Signup() {
   return (
     <AuthShell
       title="Join your school"
-      footer={<>Already have an account? <Link className="font-semibold text-indigo-600" to="/login">Sign in</Link></>}
+      footer={<>Already have an account? <Link className="font-semibold text-ink-600" to="/login">Sign in</Link></>}
     >
       <form onSubmit={submit} className="space-y-4">
         <Field label="Your name" value={name} onChange={setName} autoComplete="name" />

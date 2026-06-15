@@ -3,14 +3,14 @@ import type { ButtonHTMLAttributes, ReactNode } from "react";
 export function Spinner() {
   return (
     <div className="flex justify-center py-12">
-      <div className="h-8 w-8 animate-spin rounded-full border-3 border-slate-300 border-t-indigo-600" />
+      <div className="h-8 w-8 animate-spin rounded-full border-3 border-slate-300 border-t-ink-600" />
     </div>
   );
 }
 
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <div className={`rounded-2xl border border-slate-200 bg-white p-5 shadow-sm ${className}`}>
+    <div className={`rounded-lg border border-slate-200/80 bg-white p-5 shadow-sm ${className}`}>
       {children}
     </div>
   );
@@ -22,24 +22,24 @@ export function Button({
   ...props
 }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: "primary" | "ghost" | "subtle" }) {
   const base =
-    "inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50";
+    "inline-flex items-center justify-center gap-2 rounded-md px-4 py-2.5 text-sm font-semibold tracking-tight transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-300 disabled:cursor-not-allowed disabled:opacity-50";
   const styles = {
-    primary: "bg-indigo-600 text-white hover:bg-indigo-500",
-    ghost: "border border-slate-300 bg-white text-slate-700 hover:bg-slate-50",
+    primary: "bg-ink-700 text-white shadow-sm hover:bg-ink-600",
+    ghost: "border border-slate-300 bg-white text-ink-700 hover:border-ink-300 hover:bg-ink-50",
     subtle: "bg-slate-100 text-slate-700 hover:bg-slate-200",
   }[variant];
   return <button className={`${base} ${styles} ${className}`} {...props} />;
 }
 
-export function Badge({ children, tone = "slate" }: { children: ReactNode; tone?: "slate" | "green" | "amber" | "indigo" }) {
+export function Badge({ children, tone = "slate" }: { children: ReactNode; tone?: "slate" | "green" | "amber" | "ink" }) {
   const styles = {
-    slate: "bg-slate-100 text-slate-600",
-    green: "bg-green-100 text-green-700",
-    amber: "bg-amber-100 text-amber-700",
-    indigo: "bg-indigo-100 text-indigo-700",
+    slate: "bg-slate-50 text-slate-600 ring-slate-500/20",
+    green: "bg-emerald-50 text-emerald-700 ring-emerald-600/20",
+    amber: "bg-amber-50 text-amber-700 ring-amber-600/20",
+    ink: "bg-ink-50 text-ink-700 ring-ink-600/20",
   }[tone];
   return (
-    <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${styles}`}>
+    <span className={`inline-flex items-center rounded px-2 py-0.5 text-xs font-medium ring-1 ring-inset ${styles}`}>
       {children}
     </span>
   );
@@ -47,9 +47,9 @@ export function Badge({ children, tone = "slate" }: { children: ReactNode; tone?
 
 export function PageHeader({ title, subtitle }: { title: string; subtitle?: string }) {
   return (
-    <div className="mb-6">
-      <h1 className="text-2xl font-bold tracking-tight text-slate-900">{title}</h1>
-      {subtitle && <p className="mt-1 text-slate-500">{subtitle}</p>}
+    <div className="mb-7 border-b border-slate-200/70 pb-5">
+      <h1 className="font-serif text-3xl font-semibold tracking-tight text-ink-900">{title}</h1>
+      {subtitle && <p className="mt-1.5 text-[15px] text-slate-500">{subtitle}</p>}
     </div>
   );
 }

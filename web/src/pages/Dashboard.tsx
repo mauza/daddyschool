@@ -29,16 +29,16 @@ export default function Dashboard() {
 
   return (
     <div>
-      <PageHeader title={`Hi, ${firstName}`} subtitle="Here's what's next for you." />
+      <PageHeader title={`Welcome, ${firstName}`} subtitle="An overview of your current coursework." />
 
-      <Section title="Keep going" link={lessons.length ? { to: "/lessons", label: "All lessons" } : undefined}>
+      <Section title="Continue your coursework" link={lessons.length ? { to: "/lessons", label: "All lessons" } : undefined}>
         {keepGoing.length === 0 ? (
-          <EmptyState>You've completed every lesson. Nice work! 🎉</EmptyState>
+          <EmptyState>You have completed every lesson in your curriculum.</EmptyState>
         ) : (
           <div className="grid gap-3 sm:grid-cols-2">
             {keepGoing.map((l) => (
               <Link key={l.id} to={`/lessons/${l.id}`}>
-                <Card className="h-full transition hover:border-indigo-300 hover:shadow-md">
+                <Card className="h-full transition hover:border-ink-300 hover:shadow-md">
                   <div className="font-semibold text-slate-900">{l.title}</div>
                   <div className="mt-2"><Badge>Lesson</Badge></div>
                 </Card>
@@ -48,16 +48,16 @@ export default function Dashboard() {
         )}
       </Section>
 
-      <Section title="To do" link={assignments.length ? { to: "/assignments", label: "All" } : undefined}>
+      <Section title="Assignments due" link={assignments.length ? { to: "/assignments", label: "All" } : undefined}>
         {assignments.length === 0 ? (
-          <EmptyState>No assignments yet.</EmptyState>
+          <EmptyState>No assignments have been posted yet.</EmptyState>
         ) : upcoming.length === 0 ? (
-          <EmptyState>You're all caught up on assignments. 🎉</EmptyState>
+          <EmptyState>You have no outstanding assignments.</EmptyState>
         ) : (
           <div className="space-y-2">
             {upcoming.slice(0, 4).map((a) => (
               <Link key={a.id} to={`/assignments/${a.id}`}>
-                <Card className="flex items-center justify-between transition hover:border-indigo-300">
+                <Card className="flex items-center justify-between transition hover:border-ink-300">
                   <span className="font-medium text-slate-800">{a.title}</span>
                   {a.due_date && <span className="text-sm text-slate-500">Due {fmtDate(a.due_date)}</span>}
                 </Card>
@@ -67,9 +67,9 @@ export default function Dashboard() {
         )}
       </Section>
 
-      <Section title="Recent quizzes" link={{ to: "/progress", label: "History" }}>
+      <Section title="Recent assessments" link={{ to: "/progress", label: "Full record" }}>
         {attempts.length === 0 ? (
-          <EmptyState>Take a quiz from a lesson to see results here.</EmptyState>
+          <EmptyState>Complete a quiz from a lesson to see your results here.</EmptyState>
         ) : (
           <div className="space-y-2">
             {attempts.map((a) => (
@@ -79,7 +79,7 @@ export default function Dashboard() {
                 </span>
                 <span className="flex items-center gap-3">
                   <span className="text-sm text-slate-500">{a.score}/{a.max_score}</span>
-                  <Badge tone={a.passed ? "green" : "amber"}>{a.passed ? "Passed" : "Keep trying"}</Badge>
+                  <Badge tone={a.passed ? "green" : "amber"}>{a.passed ? "Passed" : "Not yet passed"}</Badge>
                 </span>
               </Card>
             ))}
@@ -93,9 +93,9 @@ export default function Dashboard() {
 function Section({ title, link, children }: { title: string; link?: { to: string; label: string }; children: ReactNode }) {
   return (
     <section className="mb-8">
-      <div className="mb-3 flex items-center justify-between">
-        <h2 className="text-lg font-semibold text-slate-900">{title}</h2>
-        {link && <Link to={link.to} className="text-sm font-medium text-indigo-600 hover:text-indigo-500">{link.label}</Link>}
+      <div className="mb-3 flex items-center justify-between border-b border-slate-200/60 pb-2">
+        <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">{title}</h2>
+        {link && <Link to={link.to} className="text-sm font-medium text-ink-600 hover:text-ink-700">{link.label}</Link>}
       </div>
       {children}
     </section>

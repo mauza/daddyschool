@@ -31,13 +31,13 @@ export default function Progress() {
 
   return (
     <div>
-      <PageHeader title="Your progress" subtitle="Everything you've covered and done." />
+      <PageHeader title="Academic record" subtitle="A summary of your completed coursework and assessments." />
 
       <Group title="Lessons completed">
         {lessons.length === 0 ? <EmptyState>No lessons completed yet.</EmptyState> : lessons.map((p) => (
           <Card key={p.id} className="flex items-center justify-between">
             <span className="font-medium text-slate-800">{title(p, "lesson")}</span>
-            <span className="flex items-center gap-3"><span className="text-sm text-slate-500">{fmtDate(p.completed_at)}</span><Badge tone="green">Done</Badge></span>
+            <span className="flex items-center gap-3"><span className="text-sm text-slate-500">{fmtDate(p.completed_at)}</span><Badge tone="green">Completed</Badge></span>
           </Card>
         ))}
       </Group>
@@ -46,7 +46,7 @@ export default function Progress() {
         {attempts.length === 0 ? <EmptyState>No quizzes taken yet.</EmptyState> : attempts.map((a) => (
           <Card key={a.id} className="flex items-center justify-between">
             <span className="font-medium text-slate-800">{title(a, "quiz")}</span>
-            <span className="flex items-center gap-3"><span className="text-sm text-slate-500">{a.score}/{a.max_score}</span><Badge tone={a.passed ? "green" : "amber"}>{a.passed ? "Passed" : "Retry"}</Badge></span>
+            <span className="flex items-center gap-3"><span className="text-sm text-slate-500">{a.score}/{a.max_score}</span><Badge tone={a.passed ? "green" : "amber"}>{a.passed ? "Passed" : "Not yet passed"}</Badge></span>
           </Card>
         ))}
       </Group>
@@ -55,7 +55,7 @@ export default function Progress() {
         {submissions.length === 0 ? <EmptyState>No submissions yet.</EmptyState> : submissions.map((s) => (
           <Card key={s.id} className="flex items-center justify-between">
             <span className="font-medium text-slate-800">{title(s, "assignment")}</span>
-            <Badge tone={s.status === "graded" ? "green" : "indigo"}>{s.status === "graded" ? `Graded${s.grade ? ` · ${s.grade}` : ""}` : "Submitted"}</Badge>
+            <Badge tone={s.status === "graded" ? "green" : "ink"}>{s.status === "graded" ? `Graded${s.grade ? ` · ${s.grade}` : ""}` : "Submitted"}</Badge>
           </Card>
         ))}
       </Group>
@@ -66,7 +66,7 @@ export default function Progress() {
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="mb-8">
-      <h2 className="mb-3 text-lg font-semibold text-slate-900">{title}</h2>
+      <h2 className="mb-3 border-b border-slate-200/60 pb-2 text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">{title}</h2>
       <div className="space-y-2">{children}</div>
     </section>
   );

@@ -100,8 +100,8 @@ export default function QuizPlayer() {
 
   return (
     <div>
-      <Link to={quiz.lesson ? `/lessons/${quiz.lesson}` : "/lessons"} className="text-sm font-medium text-indigo-600">← Back</Link>
-      <h1 className="mt-3 text-2xl font-bold tracking-tight text-slate-900">{quiz.title}</h1>
+      <Link to={quiz.lesson ? `/lessons/${quiz.lesson}` : "/lessons"} className="text-sm font-medium text-ink-600 hover:text-ink-700">← Back</Link>
+      <h1 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-ink-900">{quiz.title}</h1>
       {quiz.description && <p className="mt-1 text-slate-500">{quiz.description}</p>}
 
       <div className="mt-6 space-y-4">
@@ -134,7 +134,7 @@ function QuestionInput({ question, value, onChange }: { question: Question; valu
         type="text"
         value={(value as string) || ""}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full rounded-xl border border-slate-300 px-3 py-2.5 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+        className="w-full rounded-md border border-slate-300 px-3 py-2.5 outline-none transition focus:border-ink-500 focus:ring-2 focus:ring-ink-200"
       />
     );
   }
@@ -173,8 +173,8 @@ function Option({ selected, onClick, children }: { selected: boolean; onClick: (
     <button
       type="button"
       onClick={onClick}
-      className={`block w-full rounded-xl border px-4 py-2.5 text-left text-sm font-medium transition ${
-        selected ? "border-indigo-500 bg-indigo-50 text-indigo-800" : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
+      className={`block w-full rounded-md border px-4 py-2.5 text-left text-sm font-medium transition ${
+        selected ? "border-ink-500 bg-ink-50 text-ink-800 ring-1 ring-ink-500" : "border-slate-300 bg-white text-slate-700 hover:border-ink-300 hover:bg-ink-50/40"
       }`}
     >
       {children}
@@ -186,13 +186,13 @@ function Results({ quiz, questions, attempt, onRetry }: { quiz: Quiz; questions:
   const results = attempt.answers?.results || {};
   return (
     <div>
-      <Card className={attempt.passed ? "border-green-200 bg-green-50" : "border-amber-200 bg-amber-50"}>
+      <Card className={attempt.passed ? "border-emerald-200 bg-emerald-50/60" : "border-amber-200 bg-amber-50/60"}>
         <div className="flex items-center justify-between">
           <div>
-            <div className="text-sm font-medium text-slate-500">{quiz.title}</div>
-            <div className="mt-1 text-3xl font-bold text-slate-900">{attempt.score}/{attempt.max_score}</div>
+            <div className="text-xs font-medium uppercase tracking-wide text-slate-500">{quiz.title}</div>
+            <div className="mt-1 font-serif text-4xl font-semibold text-ink-900">{attempt.score}<span className="text-slate-400">/{attempt.max_score}</span></div>
           </div>
-          <Badge tone={attempt.passed ? "green" : "amber"}>{attempt.passed ? "Passed 🎉" : "Keep trying"}</Badge>
+          <Badge tone={attempt.passed ? "green" : "amber"}>{attempt.passed ? "Passed" : "Not yet passed"}</Badge>
         </div>
       </Card>
 
@@ -216,7 +216,7 @@ function Results({ quiz, questions, attempt, onRetry }: { quiz: Quiz; questions:
 
       <div className="mt-6 flex gap-3">
         <Link to={quiz.lesson ? `/lessons/${quiz.lesson}` : "/lessons"}><Button variant="ghost">Back to lesson</Button></Link>
-        <Button onClick={onRetry}>Try again</Button>
+        <Button onClick={onRetry}>Retake assessment</Button>
       </div>
     </div>
   );

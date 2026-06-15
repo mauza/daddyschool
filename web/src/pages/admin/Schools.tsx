@@ -79,7 +79,7 @@ export default function Schools() {
               <div className="flex items-center gap-3">
                 <Badge tone={s.active ? "green" : "slate"}>{s.active ? "Active" : "Inactive"}</Badge>
                 <button
-                  className="text-sm font-medium text-indigo-600 hover:text-indigo-500"
+                  className="text-sm font-medium text-ink-600 hover:text-ink-500"
                   onClick={() =>
                     setEditing({
                       id: s.id,
@@ -147,14 +147,14 @@ function SchoolForm({
   };
 
   return (
-    <Card className="border-indigo-200">
+    <Card className="border-ink-200">
       <h3 className="mb-4 font-semibold text-slate-900">{d.id ? "Edit school" : "New school"}</h3>
       <div className="grid gap-4 sm:grid-cols-2">
         <Text label="Name" value={d.name} onChange={(v) => set("name", v)} />
         <label className="block">
           <span className="mb-1 block text-sm font-medium text-slate-700">Curriculum</span>
           <select value={d.curriculum} onChange={(e) => set("curriculum", e.target.value)}
-            className="w-full rounded-xl border border-slate-300 px-3 py-2.5 outline-none focus:border-indigo-500">
+            className="w-full rounded-xl border border-slate-300 px-3 py-2.5 outline-none focus:border-ink-500">
             <option value="" disabled>Choose…</option>
             {curricula.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
           </select>
@@ -183,7 +183,7 @@ function Text({ label, value, onChange, className = "" }: { label: string; value
     <label className={`block ${className}`}>
       <span className="mb-1 block text-sm font-medium text-slate-700">{label}</span>
       <input value={value} onChange={(e) => onChange(e.target.value)}
-        className="w-full rounded-xl border border-slate-300 px-3 py-2.5 outline-none focus:border-indigo-500" />
+        className="w-full rounded-xl border border-slate-300 px-3 py-2.5 outline-none focus:border-ink-500" />
     </label>
   );
 }

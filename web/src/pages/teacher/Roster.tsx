@@ -30,7 +30,7 @@ export default function Roster() {
             const n = ungraded.get(s.id) || 0;
             return (
               <Link key={s.id} to={`/students/${s.id}`}>
-                <Card className="flex items-center justify-between transition hover:border-indigo-300">
+                <Card className="flex items-center justify-between transition hover:border-ink-300">
                   <span className="font-semibold text-slate-900">{s.name || "(no name)"}</span>
                   {n > 0 && <Badge tone="amber">{n} to grade</Badge>}
                 </Card>

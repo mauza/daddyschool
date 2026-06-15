@@ -61,8 +61,8 @@ export default function Users() {
               </div>
               <div className="flex items-center gap-3">
                 {!u.active && <Badge tone="slate">Inactive</Badge>}
-                <Badge tone={u.role === "admin" ? "indigo" : u.role === "teacher" ? "green" : "slate"}>{u.role}</Badge>
-                <button className="text-sm font-medium text-indigo-600 hover:text-indigo-500" onClick={() => setEditingId(u.id)}>
+                <Badge tone={u.role === "admin" ? "ink" : u.role === "teacher" ? "green" : "slate"}>{u.role}</Badge>
+                <button className="text-sm font-medium text-ink-600 hover:text-ink-500" onClick={() => setEditingId(u.id)}>
                   Edit
                 </button>
               </div>
@@ -124,13 +124,13 @@ function UserEditor({
   };
 
   return (
-    <Card className="border-indigo-200">
+    <Card className="border-ink-200">
       <div className="mb-3 font-semibold text-slate-900">{user.name || user.email}</div>
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block">
           <span className="mb-1 block text-sm font-medium text-slate-700">Role</span>
           <select value={role} disabled={isSelf} onChange={(e) => setRole(e.target.value as Role)}
-            className="w-full rounded-xl border border-slate-300 px-3 py-2.5 outline-none focus:border-indigo-500 disabled:bg-slate-100 disabled:text-slate-400">
+            className="w-full rounded-xl border border-slate-300 px-3 py-2.5 outline-none focus:border-ink-500 disabled:bg-slate-100 disabled:text-slate-400">
             <option value="student">student</option>
             <option value="teacher">teacher</option>
             <option value="admin">admin</option>
@@ -139,7 +139,7 @@ function UserEditor({
         <label className="block">
           <span className="mb-1 block text-sm font-medium text-slate-700">School</span>
           <select value={school} onChange={(e) => setSchool(e.target.value)}
-            className="w-full rounded-xl border border-slate-300 px-3 py-2.5 outline-none focus:border-indigo-500">
+            className="w-full rounded-xl border border-slate-300 px-3 py-2.5 outline-none focus:border-ink-500">
             <option value="">— none —</option>
             {schools.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
           </select>
@@ -147,7 +147,7 @@ function UserEditor({
         <label className="block sm:col-span-2">
           <span className="mb-1 block text-sm font-medium text-slate-700">Reset password (optional)</span>
           <input type="text" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="leave blank to keep current"
-            className="w-full rounded-xl border border-slate-300 px-3 py-2.5 outline-none focus:border-indigo-500" />
+            className="w-full rounded-xl border border-slate-300 px-3 py-2.5 outline-none focus:border-ink-500" />
         </label>
       </div>
       <label className="mt-4 flex items-center gap-2 text-sm text-slate-700">

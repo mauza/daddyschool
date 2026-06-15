@@ -29,17 +29,17 @@ export default function Lessons() {
 
   return (
     <div>
-      <PageHeader title="Lessons" subtitle="Everything in your curriculum." />
+      <PageHeader title="Lessons" subtitle="The full curriculum for your course." />
       <div className="space-y-8">
         {groups.map(([subjectId, items]) => (
           <section key={subjectId || "other"}>
-            <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-slate-500">{subjName(subjectId)}</h2>
+            <h2 className="mb-3 border-b border-slate-200/60 pb-2 text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">{subjName(subjectId)}</h2>
             <div className="grid gap-3 sm:grid-cols-2">
               {items.map((l) => (
                 <Link key={l.id} to={`/lessons/${l.id}`}>
-                  <Card className="flex h-full items-start justify-between transition hover:border-indigo-300 hover:shadow-md">
+                  <Card className="flex h-full items-start justify-between transition hover:border-ink-300 hover:shadow-md">
                     <span className="font-semibold text-slate-900">{l.title}</span>
-                    {completed.has(l.id) && <Badge tone="green">Done</Badge>}
+                    {completed.has(l.id) && <Badge tone="green">Completed</Badge>}
                   </Card>
                 </Link>
               ))}

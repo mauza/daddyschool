@@ -64,9 +64,9 @@ export default function LessonView() {
 
   return (
     <article>
-      <Link to="/lessons" className="text-sm font-medium text-indigo-600">← Lessons</Link>
+      <Link to="/lessons" className="text-sm font-medium text-ink-600 hover:text-ink-700">← Lessons</Link>
       <div className="mt-3 flex items-start justify-between gap-4">
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">{lesson.title}</h1>
+        <h1 className="font-serif text-3xl font-semibold tracking-tight text-ink-900">{lesson.title}</h1>
         {done && <Badge tone="green">Completed</Badge>}
       </div>
 
@@ -80,7 +80,7 @@ export default function LessonView() {
             <ul className="space-y-1">
               {lesson.attachments.map((f) => (
                 <li key={f}>
-                  <a className="text-indigo-600 underline" href={fileURL(lesson, f)} target="_blank" rel="noreferrer">{f}</a>
+                  <a className="text-ink-600 underline" href={fileURL(lesson, f)} target="_blank" rel="noreferrer">{f}</a>
                 </li>
               ))}
             </ul>
@@ -90,11 +90,11 @@ export default function LessonView() {
 
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <Button onClick={markDone} disabled={saving || done} variant={done ? "subtle" : "primary"}>
-          {done ? "Marked as done" : saving ? "Saving…" : "Mark as done"}
+          {done ? "Completed" : saving ? "Saving…" : "Mark as complete"}
         </Button>
         {quiz && (
           <Link to={`/quizzes/${quiz.id}`}>
-            <Button variant="ghost">Take the quiz →</Button>
+            <Button variant="ghost">Begin assessment →</Button>
           </Link>
         )}
       </div>

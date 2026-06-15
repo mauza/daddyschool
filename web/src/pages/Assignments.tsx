@@ -36,27 +36,27 @@ export default function Assignments() {
 
   return (
     <div>
-      <PageHeader title="Assignments" subtitle="Your daily writing tasks, by week." />
+      <PageHeader title="Assignments" subtitle="Your written coursework, organized by week." />
       <div className="space-y-8">
         {groups.map((g) => (
           <section key={g.key}>
-            <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-slate-500">{g.title}</h2>
+            <h2 className="mb-3 border-b border-slate-200/60 pb-2 text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">{g.title}</h2>
             <div className="space-y-2">
               {g.items.map((a) => {
                 const sub = byAssignment.get(a.id);
                 return (
                   <Link key={a.id} to={`/assignments/${a.id}`}>
-                    <Card className="flex items-center justify-between transition hover:border-indigo-300">
+                    <Card className="flex items-center justify-between transition hover:border-ink-300">
                       <div>
                         <div className="font-medium text-slate-900">{a.title}</div>
                         {a.due_date && <div className="text-sm text-slate-500">Due {fmtDate(a.due_date)}</div>}
                       </div>
                       {sub ? (
-                        <Badge tone={sub.status === "graded" ? "green" : "indigo"}>
+                        <Badge tone={sub.status === "graded" ? "green" : "ink"}>
                           {sub.status === "graded" ? "Graded" : "Submitted"}
                         </Badge>
                       ) : (
-                        <Badge tone="amber">To do</Badge>
+                        <Badge tone="amber">Not started</Badge>
                       )}
                     </Card>
                   </Link>

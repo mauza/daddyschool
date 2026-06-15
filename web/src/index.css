@@ -1,7 +1,29 @@
+@import url("https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;450;500;600;700&display=swap");
 @import "tailwindcss";
 
+/* DaddySchool design tokens — an academic "ink & paper" identity.
+   Headings are set in a serif (Newsreader); UI text in Inter. The accent
+   is a deep navy ("ink") rather than a bright consumer indigo. */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+
+  --color-ink-50: #eef1f6;
+  --color-ink-100: #dde3ee;
+  --color-ink-200: #bcc7da;
+  --color-ink-300: #93a2bf;
+  --color-ink-400: #65769a;
+  --color-ink-500: #43547a;
+  --color-ink-600: #2b3a5c;
+  --color-ink-700: #213050;
+  --color-ink-800: #182441;
+  --color-ink-900: #0f1729;
+
+  --color-paper: #eef0f4;
+}
+
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 }
 
 html,
@@ -12,7 +34,14 @@ body,
 
 body {
   margin: 0;
-  @apply bg-slate-50 text-slate-900 antialiased;
+  font-family: var(--font-sans);
+  @apply bg-paper text-slate-900 antialiased;
+}
+
+/* Serif, academic headings everywhere they are explicitly opted into. */
+.font-serif {
+  font-family: var(--font-serif);
+  letter-spacing: -0.01em;
 }
 
 /* Lightweight markdown styling for lesson/assignment bodies. */
@@ -20,32 +49,45 @@ body {
   margin-top: 0;
 }
 .md h1 {
-  @apply text-2xl font-bold mt-6 mb-3;
+  font-family: var(--font-serif);
+  @apply text-3xl font-semibold mt-6 mb-3 text-ink-900;
 }
 .md h2 {
-  @apply text-xl font-semibold mt-5 mb-2;
+  font-family: var(--font-serif);
+  @apply text-2xl font-semibold mt-6 mb-2 text-ink-900;
 }
 .md h3 {
-  @apply text-lg font-semibold mt-4 mb-2;
+  font-family: var(--font-serif);
+  @apply text-xl font-semibold mt-5 mb-2 text-ink-900;
 }
 .md p {
-  @apply my-3 leading-relaxed;
+  @apply my-3 leading-relaxed text-slate-700;
 }
 .md ul {
-  @apply my-3 ml-5 list-disc space-y-1;
+  @apply my-3 ml-5 list-disc space-y-1 text-slate-700;
 }
 .md ol {
-  @apply my-3 ml-5 list-decimal space-y-1;
+  @apply my-3 ml-5 list-decimal space-y-1 text-slate-700;
 }
 .md a {
-  @apply text-indigo-600 underline;
+  @apply text-ink-600 underline underline-offset-2 decoration-ink-300 hover:decoration-ink-600;
 }
 .md code {
-  @apply rounded bg-slate-200 px-1 py-0.5 text-sm;
+  @apply rounded bg-slate-100 px-1 py-0.5 text-sm;
 }
 .md pre {
-  @apply my-3 overflow-x-auto rounded-lg bg-slate-900 p-3 text-sm text-slate-100;
+  @apply my-3 overflow-x-auto rounded-md bg-ink-900 p-3 text-sm text-slate-100;
 }
 .md blockquote {
-  @apply border-l-4 border-slate-300 pl-4 italic text-slate-600;
+  @apply border-l-2 border-ink-300 pl-4 italic text-slate-600;
+}
+.md table {
+  @apply my-3 w-full border-collapse text-sm;
+}
+.md th,
+.md td {
+  @apply border border-slate-200 px-3 py-2 text-left;
+}
+.md th {
+  @apply bg-slate-50 font-semibold;
 }

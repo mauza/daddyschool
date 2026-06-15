@@ -56,7 +56,7 @@ export default function StudentDetail() {
 
   return (
     <div>
-      <Link to="/" className="text-sm font-medium text-indigo-600">← Students</Link>
+      <Link to="/" className="text-sm font-medium text-ink-600">← Students</Link>
       <h1 className="mt-3 text-2xl font-bold tracking-tight text-slate-900">{student.name || "(no name)"}</h1>
       <div className="mt-1 flex gap-4 text-sm text-slate-500">
         <span>{completed} lessons completed</span>
@@ -125,7 +125,7 @@ function SubmissionCard({ sub, title, token, onGraded }: { sub: Submission; titl
       {sub.attachments?.length > 0 && (
         <ul className="mt-2 space-y-1 text-sm">
           {sub.attachments.map((f) => (
-            <li key={f}><a className="text-indigo-600 underline" href={fileURL(sub, f, token)} target="_blank" rel="noreferrer">{f}</a></li>
+            <li key={f}><a className="text-ink-600 underline" href={fileURL(sub, f, token)} target="_blank" rel="noreferrer">{f}</a></li>
           ))}
         </ul>
       )}
@@ -133,12 +133,12 @@ function SubmissionCard({ sub, title, token, onGraded }: { sub: Submission; titl
         <label className="block">
           <span className="mb-1 block text-xs font-medium text-slate-600">Grade</span>
           <input value={grade} onChange={(e) => setGrade(e.target.value)} placeholder="A, 9/10…"
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-indigo-500" />
+            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-ink-500" />
         </label>
         <label className="block">
           <span className="mb-1 block text-xs font-medium text-slate-600">Feedback</span>
           <textarea value={feedback} onChange={(e) => setFeedback(e.target.value)} rows={2}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-indigo-500" />
+            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-ink-500" />
         </label>
       </div>
       <div className="mt-3">

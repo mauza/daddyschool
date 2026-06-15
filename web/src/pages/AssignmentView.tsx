@@ -78,9 +78,9 @@ export default function AssignmentView() {
 
   return (
     <article>
-      <Link to="/assignments" className="text-sm font-medium text-indigo-600">← Assignments</Link>
+      <Link to="/assignments" className="text-sm font-medium text-ink-600 hover:text-ink-700">← Assignments</Link>
       <div className="mt-3 flex items-start justify-between gap-4">
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">{assignment.title}</h1>
+        <h1 className="font-serif text-3xl font-semibold tracking-tight text-ink-900">{assignment.title}</h1>
         {assignment.due_date && <span className="shrink-0 text-sm text-slate-500">Due {fmtDate(assignment.due_date)}</span>}
       </div>
 
@@ -91,14 +91,14 @@ export default function AssignmentView() {
       </Card>
 
       {graded && (
-        <Card className="mt-5 border-green-200 bg-green-50">
+        <Card className="mt-5 border-emerald-200 bg-emerald-50/60">
           <div className="flex items-center gap-2"><Badge tone="green">Graded</Badge>{submission?.grade && <span className="font-semibold">{submission.grade}</span>}</div>
           {submission?.feedback && <p className="mt-2 whitespace-pre-wrap text-slate-700">{submission.feedback}</p>}
         </Card>
       )}
 
       <Card className="mt-5">
-        <h2 className="mb-3 text-lg font-semibold text-slate-900">
+        <h2 className="mb-3 font-serif text-xl font-semibold text-ink-900">
           {graded ? "Your submission" : submission ? "Edit your submission" : "Submit your work"}
         </h2>
 
@@ -114,8 +114,8 @@ export default function AssignmentView() {
               value={text}
               onChange={(e) => setText(e.target.value)}
               rows={6}
-              placeholder="Type your answer, or describe the file you're uploading…"
-              className="w-full rounded-xl border border-slate-300 p-3 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+              placeholder="Compose your response, or describe the file you are uploading…"
+              className="w-full rounded-md border border-slate-300 p-3 leading-relaxed outline-none transition focus:border-ink-500 focus:ring-2 focus:ring-ink-200"
             />
             {submission && <SubmissionFiles submission={submission} token={fileToken} />}
             <input ref={fileRef} type="file" multiple className="mt-3 block w-full text-sm text-slate-600 file:mr-3 file:rounded-lg file:border-0 file:bg-slate-100 file:px-3 file:py-2 file:font-medium hover:file:bg-slate-200" />
@@ -135,7 +135,7 @@ function SubmissionFiles({ submission, token }: { submission: Submission; token:
   return (
     <ul className="mt-2 space-y-1 text-sm">
       {submission.attachments.map((f) => (
-        <li key={f}><a className="text-indigo-600 underline" href={fileURL(submission, f, token)} target="_blank" rel="noreferrer">{f}</a></li>
+        <li key={f}><a className="text-ink-600 underline" href={fileURL(submission, f, token)} target="_blank" rel="noreferrer">{f}</a></li>
       ))}
     </ul>
   );
