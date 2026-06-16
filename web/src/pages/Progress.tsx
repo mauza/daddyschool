@@ -9,8 +9,8 @@ export default function Progress() {
   const q = useAsync(async () => {
     const [lp, at, su] = await Promise.all([
       pb.collection("lesson_progress").getFullList<LessonProgress>({ sort: "-completed_at", expand: "lesson" }),
-      pb.collection("quiz_attempts").getFullList<QuizAttempt>({ sort: "-created", expand: "quiz" }),
-      pb.collection("submissions").getFullList<Submission>({ sort: "-created", expand: "assignment" }),
+      pb.collection("quiz_attempts").getFullList<QuizAttempt>({ sort: "-started_at", expand: "quiz" }),
+      pb.collection("submissions").getFullList<Submission>({ sort: "-submitted_at", expand: "assignment" }),
     ]);
     // Keep only the best attempt per quiz (highest score; a pass wins ties).
     const best = new Map<string, QuizAttempt>();

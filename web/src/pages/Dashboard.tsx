@@ -12,9 +12,9 @@ export default function Dashboard() {
     const [lessons, progress, assignments, subs, at] = await Promise.all([
       pb.collection("lessons").getFullList<Lesson>({ sort: "sort,title" }),
       pb.collection("lesson_progress").getFullList<LessonProgress>(),
-      pb.collection("assignments").getFullList<Assignment>({ sort: "sort,title" }),
+      pb.collection("assignments").getFullList<Assignment>({ sort: "key" }),
       pb.collection("submissions").getFullList<Submission>(),
-      pb.collection("quiz_attempts").getList<QuizAttempt>(1, 3, { sort: "-created", expand: "quiz" }),
+      pb.collection("quiz_attempts").getList<QuizAttempt>(1, 3, { sort: "-started_at", expand: "quiz" }),
     ]);
     return { lessons, progress, assignments, submittedIds: new Set(subs.map((s) => s.assignment)), attempts: at.items };
   });

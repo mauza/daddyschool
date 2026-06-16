@@ -10,7 +10,7 @@ type WithLesson = Assignment & { expand?: { lesson?: { id: string; title: string
 export default function Assignments() {
   const q = useAsync(async () => {
     const [assignments, subs] = await Promise.all([
-      pb.collection("assignments").getFullList<WithLesson>({ sort: "sort,title", expand: "lesson" }),
+      pb.collection("assignments").getFullList<WithLesson>({ sort: "key", expand: "lesson" }),
       pb.collection("submissions").getFullList<Submission>(),
     ]);
     return { assignments, byAssignment: new Map(subs.map((s) => [s.assignment, s])) };

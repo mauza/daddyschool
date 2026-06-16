@@ -25,9 +25,9 @@ export default function StudentDetail() {
         const f = `student = "${id}"`;
         const [u, s, p, a, tok] = await Promise.all([
           pb.collection("users").getOne<UserRecord>(id),
-          pb.collection("submissions").getFullList<Submission>({ filter: f, sort: "-created", expand: "assignment" }),
+          pb.collection("submissions").getFullList<Submission>({ filter: f, sort: "-submitted_at", expand: "assignment" }),
           pb.collection("lesson_progress").getFullList<LessonProgress>({ filter: f, expand: "lesson" }),
-          pb.collection("quiz_attempts").getFullList<QuizAttempt>({ filter: f, sort: "-created", expand: "quiz" }),
+          pb.collection("quiz_attempts").getFullList<QuizAttempt>({ filter: f, sort: "-started_at", expand: "quiz" }),
           getFileToken().catch(() => ""),
         ]);
         if (!alive) return;
