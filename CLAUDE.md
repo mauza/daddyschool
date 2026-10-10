@@ -37,7 +37,7 @@ Private, self-hosted LMS for teens, at `school.mau.guru`. Full design in
 
 ## PocketBase migrations (learned the hard way)
 
-When writing JS migrations in `pocketbase/pb_migrations/` (PB 0.36.x JSVM):
+When writing JS migrations in `pocketbase/pb_migrations/` (PB 0.40.x JSVM; written against 0.36, verified to boot on 0.40.5):
 - **Add fields with `collection.fields.add(new XField({...}))`, not the constructor's
   `fields: [...]` array** — the array silently does **not** persist (collections end up
   with only `id`). Use the typed constructors: `TextField`, `EditorField`, `NumberField`,

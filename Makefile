@@ -3,7 +3,7 @@
 REGISTRY ?= docker.mau.guru/library
 IMAGE    ?= daddyschool
 TAG      ?= $(shell date -u +%Y%m%d-%H%M%S)
-PB_VERSION ?= 0.36.7
+PB_VERSION ?= 0.40.5
 PORT     ?= 8090
 
 # Local PocketBase scratch (download cached under .pbtest, gitignored).

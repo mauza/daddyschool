@@ -16,7 +16,7 @@ RUN npm run build
 
 # 2) Assemble the PocketBase runtime.
 FROM alpine:3.21
-ARG PB_VERSION=0.36.7
+ARG PB_VERSION=0.40.5
 # TARGETARCH is auto-populated per target platform by buildx — do NOT give it a
 # default, or every platform downloads the same arch (a default shadows buildx's
 # value, yielding an amd64 binary inside the arm64 image).
