@@ -44,3 +44,37 @@ func TestNormalizeDate(t *testing.T) {
 		t.Errorf("normalizeDate empty = %q", got)
 	}
 }
+
+// schoolctl owns content only (curricula, schools, subjects, lessons,
+// assignments, quizzes, questions). People and runtime activity belong to the
+// app and must never be reconciled by `apply`.
+func TestSchoolctlDoesNotReconcileActivityCollections(t *testing.T) {
+	forbidden := map[string]bool{
+		"users":           true,
+		"quiz_attempts":   true,
+		"submissions":     true,
+		"lesson_progress": true,
+	}
+	for _, coll := range applyOrder {
+		if forbidden[coll] {
+			t.Errorf("applyOrder includes runtime activity collection %q; schoolctl must never reconcile people/activity collections (users, quiz_attempts, submissions, lesson_progress)", coll)
+		}
+	}
+	groups := buildGroups(&Content{
+		Schools: []School{{Key: "s1", Name: "Demo", Curriculum: "c1"}},
+	}, "")
+	for _, g := range groups {
+		if forbidden[g.coll] {
+			t.Errorf("buildGroups produces runtime activity collection %q; schoolctl owns content only", g.coll)
+		}
+		if g.coll == "schools" {
+			for _, it := range g.items {
+				for _, secretField := range []string{"join_code", "teacher_code"} {
+					if _, exists := it.fields[secretField]; exists {
+						t.Errorf("schools reconcile payload sets %q; enrollment codes are private and server-generated, never managed by schoolctl apply", secretField)
+					}
+				}
+			}
+		}
+	}
+}
