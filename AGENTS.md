@@ -11,6 +11,7 @@ Private LMS for teens. Not deployed: `home-k8s` commit `2416d50` removed it on 2
 
 - A `createRule` that references the collection's own field can't be validated in the save that creates the field. Save first, re-fetch with `findCollectionByNameOrId`, then set `createRule` in a second `app.save`. List and view rules don't report missing fields, so check the persisted schema.
 - `users` already exists (with `name` and `avatar`): extend it. A migration that adds an enforced auth field must backfill existing users, because `authRule` gates login on `active`.
+- Hook handlers can't see the file's top-level scope. Define helpers inside each handler.
 - In hooks, JSON fields from `record.get()` are raw bytes; decode them as `grading.pb.js` does. `e.hasSuperuserAuth()` lets admin and `schoolctl` writes bypass the student guards.
 - A thrown hook error returns a bare 400 and logs nothing. Wrap in try/catch and `console.log` to debug.
 
