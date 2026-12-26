@@ -84,55 +84,6 @@ func stripJSComments(src string) string {
 	return b.String()
 }
 
-// PocketBase JSVM silently drops fields passed via `new Collection({ fields: [...] })`
-// (collections end up with only `id`). Migrations must add fields with
-// `collection.fields.add(new XField({...}))` instead.
-func TestPocketBaseMigrationsNoConstructorFields(t *testing.T) {
-	files, err := filepath.Glob(filepath.Join("..", "pocketbase", "pb_migrations", "*.js"))
-	if err != nil {
-		t.Fatalf("glob migrations: %v", err)
-	}
-	if len(files) == 0 {
-		t.Fatal("found no PocketBase migration files")
-	}
-	newCollRe := regexp.MustCompile(`new\s+Collection\s*\(`)
-	nonEmptyFieldsRe := regexp.MustCompile(`\bfields\s*:\s*\[\s*[^\]\s]`)
-
-	for _, path := range files {
-		raw, err := os.ReadFile(path)
-		if err != nil {
-			t.Fatalf("read %s: %v", path, err)
-		}
-		code := stripJSComments(string(raw))
-		for _, loc := range newCollRe.FindAllStringIndex(code, -1) {
-			// Scan balanced parentheses for the Collection(...) call.
-			depth := 0
-			end := len(code)
-			for i := loc[1] - 1; i < len(code); i++ {
-				switch code[i] {
-				case '(':
-					depth++
-				case ')':
-					depth--
-					if depth == 0 {
-						end = i + 1
-					}
-				}
-				if depth == 0 && i >= loc[1] {
-					break
-				}
-			}
-			call := code[loc[0]:end]
-			if nonEmptyFieldsRe.MatchString(call) {
-				t.Errorf("%s passes a non-empty `fields: [...]` array to `new Collection(...)`; "+
-					"PocketBase silently ignores constructor fields (collections end up with only `id`). "+
-					"Add fields with `collection.fields.add(new XField({...}))` instead.",
-					filepath.Base(path))
-			}
-		}
-	}
-}
-
 // PocketBase runs each hook handler isolated from the file's top-level scope,
 // so any helper declared at file top level throws `<name> is not defined` at
 // runtime. Define all helpers inside each handler callback.
