@@ -1,6 +1,8 @@
 # Deploying DaddySchool
 
-DaddySchool runs on the home Kubernetes cluster via the **`home-k8s`** GitOps repo
+**Not deployed since 2026-12-01** (`home-k8s` commit `2416d50`). These steps bring it back.
+
+DaddySchool ran on the home Kubernetes cluster via the **`home-k8s`** GitOps repo
 (ArgoCD + the shared `app-stack` Helm chart's `pocketbase` slot), in its own
 `daddyschool` namespace with its own PVC, behind a Traefik ingress + cert-manager TLS at
 `school.mau.guru`. See [`../docs/plans/deployment.md`](../docs/plans/deployment.md).
@@ -30,7 +32,7 @@ The files under `home-k8s/` here mirror the layout of the `home-k8s` repo — co
 3. **Create the sealed secret** (needs cluster access + `kubeseal`) — see
    `home-k8s/apps/daddyschool/sealed-secret.example.yaml` for the exact command. It holds
    `PB_SUPERUSER_EMAIL` / `PB_SUPERUSER_PASSWORD` (and later `RESEND_API_KEY`). Reference it
-   from `apps/daddyschool/kustomization.yaml`.
+   from that directory's `kustomization.yaml`.
 
 4. **DNS:** point `school.mau.guru` at the cluster ingress (like other `*.mau.guru` apps).
 
